@@ -70,12 +70,34 @@ h1.name{font:600 clamp(56px,10vw,104px)/.95 "Cormorant Garamond",Georgia,serif;m
 .band h2{font:600 34px/1.1 "Cormorant Garamond",Georgia,serif;margin:0 0 6px}
 .band p{margin:0;color:var(--mute);max-width:520px}
 .contrib{margin-top:28px;border:1px solid var(--line);border-radius:16px;padding:24px;background:var(--surface)}
-.contrib-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.contrib-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}
 .contrib-head h3{font:600 28px/1.1 "Cormorant Garamond",Georgia,serif;margin:0}
 .contrib-head a{color:var(--mute);font-size:14px;text-decoration:none}
 .contrib-head a:hover{color:var(--ink)}
-.contrib img{display:block;width:100%;height:auto;max-width:850px;margin:0 auto;filter:var(--chart-filter,none)}
+.contrib-total{font-size:14px;color:var(--ink);margin:0 0 14px}
+.contrib-controls{display:flex;align-items:center;gap:10px}
+.contrib-controls label{font-size:13px;color:var(--mute)}
+.contrib-controls select{font:inherit;font-size:13px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:7px;padding:6px 28px 6px 9px}
+.contrib-calendar-scroll{overflow-x:auto;padding:2px 0 8px;scrollbar-color:var(--mute) transparent}
+.contrib-layout{display:grid;grid-template-columns:28px max-content;gap:8px;min-width:max-content}
+.contrib-weekdays{display:grid;grid-template-rows:repeat(7,11px);gap:3px;padding-top:20px}
+.contrib-weekdays span{font-size:10px;line-height:11px;color:var(--mute)}
+.contrib-calendar{display:flex;flex-direction:column;gap:5px}
+.contrib-months{display:grid;grid-auto-columns:11px;grid-auto-flow:column;gap:3px;height:15px}
+.contrib-months span{font-size:10px;color:var(--mute);white-space:nowrap}
+.contrib-weeks{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,11px);grid-auto-columns:11px;gap:3px}
+.contrib-day{width:11px;height:11px;border-radius:2px;background:#161b22;outline:1px solid rgba(255,255,255,.035);outline-offset:-1px}
+.contrib-day[data-level="1"]{background:#0e4429}
+.contrib-day[data-level="2"]{background:#006d32}
+.contrib-day[data-level="3"]{background:#26a641}
+.contrib-day[data-level="4"]{background:#39d353}
+.contrib-day:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.contrib-legend{display:flex;justify-content:flex-end;align-items:center;gap:5px;color:var(--mute);font-size:11px;margin-top:10px}
+.contrib-legend .contrib-day{display:inline-block;flex:none}
 .contrib-note{color:var(--mute);font-size:13px;margin:12px 0 0}
+.contrib-state{color:var(--mute);font-size:13px;margin:8px 0}
+.contrib-state.error{color:#f85149}
+@media(max-width:600px){.contrib{padding:18px 14px}.contrib-head h3{font-size:25px}}
 /* pages */
 .page{padding:44px 0 0}
 .back{color:var(--mute);text-decoration:none;font-size:15px}
@@ -223,13 +245,31 @@ button.btn{background:none;cursor:pointer;font:inherit;font-size:15px}
     <li>GitHub <span>anthonydev-1</span></li>
    </ul>
   </div>
-  <div class="contrib">
+  <div class="contrib" id="githubContributions">
    <div class="contrib-head">
     <h3>GitHub contributions</h3>
-    <a href="https://github.com/anthonydev-1" target="_blank" rel="noopener">View GitHub profile ↗</a>
+    <div class="contrib-controls">
+     <label for="contribYear">Period</label>
+     <select id="contribYear" aria-label="Choose contribution year">
+      <option value="last">Last year</option>
+     </select>
+    </div>
    </div>
-   <img src="https://ghchart.rshah.org/ededeb/anthonydev-1" alt="GitHub contribution activity chart for anthonydev-1" loading="lazy">
-   <p class="contrib-note">My contribution activity over the past year, updated from GitHub.</p>
+   <p class="contrib-total" id="contribTotal" aria-live="polite">Loading contribution activity…</p>
+   <div class="contrib-calendar-scroll">
+    <div class="contrib-layout">
+     <div class="contrib-weekdays" aria-hidden="true"><span></span><span>Mon</span><span></span><span>Wed</span><span></span><span>Fri</span><span></span></div>
+     <div class="contrib-calendar">
+      <div class="contrib-months" id="contribMonths"></div>
+      <div class="contrib-weeks" id="contribWeeks" role="group" aria-label="Daily GitHub contributions"></div>
+     </div>
+    </div>
+   </div>
+   <div class="contrib-legend" aria-label="Contribution levels">
+    <span>Less</span><i class="contrib-day" data-level="0"></i><i class="contrib-day" data-level="1"></i><i class="contrib-day" data-level="2"></i><i class="contrib-day" data-level="3"></i><i class="contrib-day" data-level="4"></i><span>More</span>
+   </div>
+   <p class="contrib-state" id="contribState">Loading your public GitHub contribution calendar…</p>
+   <p class="contrib-note">Select a year or hover over a day to see its contribution count. Data refreshes from GitHub’s public contribution calendar.</p>
   </div>
  </section>
 
@@ -573,6 +613,75 @@ document.addEventListener('click',function(e){if(!e.target.closest('.nav'))close
  function done(){b.textContent='Copied!';setTimeout(function(){b.textContent=old},1500)}
  function fb(){var a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(x){b.textContent='Press Ctrl+C'}a.remove()}
  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done).catch(fb)}else fb()});
+
+// GitHub-style contribution calendar
+(function(){
+ var username='anthonydev-1',allDays=[],yearTotals={},lastYearDays=[],lastYearTotal=0;
+ var yearSelect=G('contribYear'),totalEl=G('contribTotal'),monthsEl=G('contribMonths'),weeksEl=G('contribWeeks'),stateEl=G('contribState');
+ if(!yearSelect||!totalEl||!monthsEl||!weeksEl)return;
+ function dateKey(d){return d.getUTCFullYear()+'-'+String(d.getUTCMonth()+1).padStart(2,'0')+'-'+String(d.getUTCDate()).padStart(2,'0')}
+ function parseDate(s){var p=s.split('-').map(Number);return new Date(Date.UTC(p[0],p[1]-1,p[2]))}
+ function formatDate(s){return parseDate(s).toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric',timeZone:'UTC'})}
+ function addDays(d,n){var x=new Date(d.getTime());x.setUTCDate(x.getUTCDate()+n);return x}
+ function render(days,period,total){
+  var map={},i;days.forEach(function(d){map[d.date]=d});
+  var now=new Date(),start,end,label;
+  if(period==='last'){
+   end=new Date(Date.UTC(now.getUTCFullYear(),now.getUTCMonth(),now.getUTCDate()));
+   start=addDays(end,-364);label='in the last year';
+  }else{
+   var y=Number(period);start=new Date(Date.UTC(y,0,1));end=new Date(Date.UTC(y,11,31));label='in '+y;
+  }
+  var first=addDays(start,-start.getUTCDay()),last=addDays(end,6-end.getUTCDay());
+  var weeks=[],cursor=new Date(first.getTime());
+  while(cursor<=last){var week=[];for(var row=0;row<7;row++){var key=dateKey(cursor);week.push({date:key,day:map[key]||{date:key,count:0,level:0},outside:cursor<start||cursor>end});cursor=addDays(cursor,1)}weeks.push(week)}
+  monthsEl.textContent='';weeksEl.textContent='';
+  var lastMonth='';
+  weeks.forEach(function(week,index){
+   var firstInRange=week.find(function(x){return !x.outside}),monthDate=firstInRange?parseDate(firstInRange.date):parseDate(week[0].date);
+   var monthKey=monthDate.getUTCFullYear()+'-'+monthDate.getUTCMonth();
+   if(monthKey!==lastMonth){
+    var m=document.createElement('span');m.textContent=monthDate.toLocaleDateString('en-US',{month:'short',timeZone:'UTC'});m.style.gridColumn=String(index+1);monthsEl.appendChild(m);lastMonth=monthKey;
+   }
+   week.forEach(function(item){
+    var cell=document.createElement('div');
+    if(item.outside){cell.className='contrib-day';cell.style.visibility='hidden';cell.setAttribute('aria-hidden','true')}
+    else{
+     var count=Number(item.day.count)||0,level=Math.max(0,Math.min(4,Number(item.day.level)||0));
+     cell.className='contrib-day';cell.dataset.level=String(level);
+     var detail=count+' contribution'+(count===1?'':'s')+' on '+formatDate(item.date);
+     cell.title=detail;cell.setAttribute('aria-label',detail);cell.tabIndex=0;
+    }
+    weeksEl.appendChild(cell);
+   });
+  });
+  totalEl.textContent=Number(total||0).toLocaleString('en-US')+' contributions '+label;
+  stateEl.textContent='Each square represents one day. Select a square or hover over it for the exact count.';
+ }
+ function showError(){totalEl.textContent='Contribution data is unavailable right now.';stateEl.textContent='GitHub contribution data could not be loaded. You can still view it on your GitHub profile.';stateEl.classList.add('error');weeksEl.textContent='';monthsEl.textContent=''}
+ yearSelect.addEventListener('change',function(){
+  var p=this.value;
+  if(p==='last'){render(lastYearDays,'last',lastYearTotal);return}
+  var selected=allDays.filter(function(d){return d.date.slice(0,4)===p});
+  render(selected,p,yearTotals[p]||0);
+ });
+ Promise.all([
+  fetch('https://github-contributions-api.jogruber.de/v4/'+username+'?y=all').then(function(r){if(!r.ok)throw Error('Contribution history request failed');return r.json()}),
+  fetch('https://github-contributions-api.jogruber.de/v4/'+username+'?y=last').then(function(r){if(!r.ok)throw Error('Last-year request failed');return r.json()})
+ ]).then(function(results){
+  var history=results[0],recent=results[1];
+  if(!Array.isArray(history.contributions)||!Array.isArray(recent.contributions))throw Error('Unexpected contribution data');
+  allDays=history.contributions;yearTotals=history.total||{};
+  lastYearDays=recent.contributions;lastYearTotal=(recent.total&&recent.total.lastYear)||0;
+  Object.keys(yearTotals).filter(function(y){return /^\\d{4}$/.test(y)}).sort(function(a,b){return Number(b)-Number(a)}).forEach(function(y){
+   var option=document.createElement('option');option.value=y;option.textContent=y;yearSelect.appendChild(option);
+  });
+  render(lastYearDays,'last',lastYearTotal);
+  stateEl.classList.remove('error');
+  stateEl.textContent='Updated from the public GitHub contribution calendar. Data may be cached by the data provider for up to an hour.';
+ }).catch(function(){showError()});
+})();
+
 window.addEventListener('hashchange',function(){route();closeM()});route();
 </script>
 </body>
