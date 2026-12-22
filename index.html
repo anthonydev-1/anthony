@@ -224,7 +224,7 @@ button.btn{background:none;cursor:pointer;font:inherit;font-size:15px}
    <a href="#projects" data-nav="projects">Projects</a>
    <a href="#commissions" data-nav="commissions">Commissions</a>
    <a href="#updates" data-nav="updates">Updates</a>
-   <a href="#contact" data-nav="contact">Contact</a>
+   <a href="activity.html">Activity</a><a href="#contact" data-nav="contact">Contact</a>
    <a class="cta" href="#commissions">Order</a>
   </div>
   <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h16M3 11h16M3 16h16"/></svg></button>
@@ -262,44 +262,7 @@ button.btn{background:none;cursor:pointer;font:inherit;font-size:15px}
     <li>GitHub <span>anthonydev-1</span></li>
    </ul>
   </div>
-  <div class="contrib" id="githubContributions">
-   <div class="contrib-head">
-    <h3>GitHub contributions</h3>
-    <div class="contrib-controls">
-     <label for="contribYear">Period</label>
-     <select id="contribYear" aria-label="Choose contribution year">
-      <option value="last">Last year</option>
-     </select>
-    </div>
-   </div>
-   <p class="contrib-total" id="contribTotal" aria-live="polite">Loading contribution activity…</p>
-   <div class="contrib-calendar-scroll">
-    <div class="contrib-layout">
-     <div class="contrib-weekdays" aria-hidden="true"><span></span><span>Mon</span><span></span><span>Wed</span><span></span><span>Fri</span><span></span></div>
-     <div class="contrib-calendar">
-      <div class="contrib-months" id="contribMonths"></div>
-      <div class="contrib-weeks" id="contribWeeks" role="group" aria-label="Daily GitHub contributions"></div>
-     </div>
-    </div>
-   </div>
-   <div class="contrib-legend" aria-label="Contribution levels">
-    <span>Less</span><i class="contrib-day" data-level="0"></i><i class="contrib-day" data-level="1"></i><i class="contrib-day" data-level="2"></i><i class="contrib-day" data-level="3"></i><i class="contrib-day" data-level="4"></i><span>More</span>
-   </div>
-   <p class="contrib-state" id="contribState">Loading your public GitHub contribution calendar…</p>
-   <p class="contrib-note">Select a year or hover over a day to see its contribution count. Data refreshes from GitHub’s public contribution calendar.</p>
-   <div class="contrib-activity" aria-labelledby="contribActivityTitle">
-    <div class="contrib-activity-head">
-     <h4 id="contribActivityTitle">Recent activity</h4>
-     <a href="https://github.com/anthonydev-1?tab=activity" target="_blank" rel="noopener">View on GitHub ↗</a>
-    </div>
-    <p class="contrib-state" id="activityState" aria-live="polite">Loading recent public activity…</p>
-    <div class="contrib-activity-list" id="activityList"></div>
-    <div class="contrib-activity-actions">
-     <button type="button" id="activityMore" hidden>Show more</button>
-     <button type="button" id="activityRefresh">Refresh</button>
-    </div>
-   </div>
-  </div>
+  v>
  </section>
 
  <section class="sec" id="projects">
@@ -408,44 +371,7 @@ button.btn{background:none;cursor:pointer;font:inherit;font-size:15px}
  <p class="note" style="margin-top:22px;max-width:640px">Checks run in your browser every 30 seconds while this page is open. The bars show recent checks from this device. An ad blocker, VPN or your own connection can make something look down when it is not.</p>
 </section>
 
-<section class="page" data-view="admin" hidden>
- <a class="back" href="#home">← Back to home</a>
- <h1>Admin</h1>
- <p class="note" id="adminGate" role="status"></p>
- <div id="adminBody" hidden>
-  <details id="settings" class="aform" style="margin-bottom:36px">
-   <summary style="cursor:pointer">Settings: GitHub repository and token</summary>
-   <p class="note">Updates are saved by committing <code>updates.json</code> to your repository. Create a fine-grained token at github.com/settings/personal-access-tokens, give it access to only this repository, and set <strong>Contents</strong> to Read and write. The token is stored only in this browser and is never shown on the site.</p>
-   <label>Repository<input id="sRepo" type="text" placeholder="anthonydev-1/anthonydev-1.github.io"></label>
-   <label>Token<input id="sToken" type="password" placeholder="github_pat_..." autocomplete="off"></label>
-   <div class="links"><button class="btn solid" id="sSave" type="button">Save settings</button><button class="btn" id="sClear" type="button">Remove token</button><button class="btn" id="sTest" type="button">Test connection</button></div>
-  </details>
-  <h2>Post an update</h2>
-  <form id="postForm" class="aform" autocomplete="off">
-   <label>Title<input id="pTitle" type="text" maxlength="90" required></label>
-   <label>Date<input id="pDate" type="date"></label>
-   <label>Message<textarea id="pBody" rows="5" maxlength="1000" required></textarea></label>
-   <div class="links"><button class="btn solid" id="pSave" type="submit">Publish update</button><button class="btn" id="pCancel" type="button" hidden>Cancel</button></div>
-  </form>
-  <p class="note" id="adminMsg" role="status" style="margin-top:14px"></p>
-  <h2>Your updates</h2>
-  <div id="adminList"></div>
-  <p class="links" style="margin-top:20px"><button class="btn" id="copyData" type="button" data-copy="">Copy updates data</button></p>
 
-  <h2 style="margin-top:56px">Post an incident</h2>
-  <p class="note" style="margin-bottom:18px;max-width:560px">Use this when something is broken or down. It shows on the Status page, and an unresolved one also shows as an active incident at the top.</p>
-  <form id="incForm" class="aform" autocomplete="off">
-   <label>Title<input id="iTitle" type="text" maxlength="90" required></label>
-   <label>Status<select id="iStatus"><option>Investigating</option><option>Identified</option><option>Monitoring</option><option>Resolved</option></select></label>
-   <label>Date<input id="iDate" type="date"></label>
-   <label>Message<textarea id="iBody" rows="4" maxlength="800"></textarea></label>
-   <div class="links"><button class="btn solid" id="iSave" type="submit">Publish incident</button><button class="btn" id="iCancel" type="button" hidden>Cancel</button></div>
-  </form>
-  <p class="note" id="incMsg" role="status" style="margin-top:14px"></p>
-  <h2>Your incidents</h2>
-  <div id="incAdminList"></div>
- </div>
-</section>
 
 <section class="page legal" data-view="contact" hidden>
  <a class="back" href="#home">← Back to home</a>
@@ -505,77 +431,29 @@ button.btn{background:none;cursor:pointer;font:inherit;font-size:15px}
  <div class="wrap">
   <div>© 2026 Anthony. All rights reserved.<br>@fvie on Yapin’ · anthonydev-1 on GitHub</div>
   <nav class="fnav" aria-label="Site">
-   <a href="#home">Home</a><a href="#commissions">Commissions</a><a href="#updates">Updates</a><a href="#status">Status</a><a href="#contact">Contact</a><a href="#privacy">Privacy Policy</a><a href="#terms">Terms of Use</a><a href="#admin">Admin</a>
+   <a href="#home">Home</a><a href="#commissions">Commissions</a><a href="#updates">Updates</a><a href="#status">Status</a><a href="#contact">Contact</a><a href="#privacy">Privacy Policy</a><a href="#terms">Terms of Use</a>
   </nav>
  </div>
 </footer>
 
 <script>
-var NAMES={home:'Anthony – Web developer and Yapin’ creator',commissions:'Commissions – Anthony',updates:'Updates – Anthony',status:'Status – Anthony',admin:'Admin – Anthony',contact:'Contact – Anthony',privacy:'Privacy Policy – Anthony',terms:'Terms of Use – Anthony'};
+var NAMES={home:'Anthony – Web developer and Yapin’ creator',commissions:'Commissions – Anthony',updates:'Updates – Anthony',status:'Status – Anthony',contact:'Contact – Anthony',privacy:'Privacy Policy – Anthony',terms:'Terms of Use – Anthony'};
 function route(){var h=location.hash.slice(1),target=null;
  if(h==='about'||h==='projects'||h==='testimonials'||h==='services'){target=h;h='home'}
  if(!NAMES[h])h='home';
  document.querySelectorAll('[data-view]').forEach(function(v){v.hidden=v.dataset.view!==h});
  document.querySelectorAll('[data-nav]').forEach(function(a){a.classList.toggle('on',a.dataset.nav===(target||h))});
- document.title=NAMES[h];if(h==='admin')checkAdmin();if(h==='status')runChecks();
+ document.title=NAMES[h];if(h==='status')runChecks();
  var el=target&&document.getElementById(target);if(el)el.scrollIntoView();else window.scrollTo(0,0)}
 var G=function(i){return document.getElementById(i)};
-var posts=[{id:'p1',date:'2026-11-15',title:'Commissions are open',body:'Server templates and custom bots are now listed with prices on the commissions page.'},{id:'p2',date:'2026-11-15',title:'Tabpad is live',body:'My notepad app is now online. It has tabs, find and replace, auto-correct, a Markdown preview and autosave, and you can use it right in your browser.'},{id:'p3',date:'2026-11-15',title:'New website',body:'This site is up, with my projects, an About section, commission prices, a privacy policy and terms of use.'}];
-var editing=null;
-function today(){return new Date().toISOString().slice(0,10)}
+var posts=[];
 function fmtDate(d){try{return new Date(d+'T00:00:00').toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'})}catch(e){return d}}
-function sorted(){return posts.slice().sort(function(a,b){return a.date<b.date?1:a.date>b.date?-1:(a.id<b.id?1:-1)})}
+function sorted(){return posts.slice().sort(function(a,b){return a.date<b.date?1:a.date>b.date?-1:0})}
 function el(tag,cls,text){var x=document.createElement(tag);if(cls)x.className=cls;if(text!==undefined)x.textContent=text;return x}
-function renderPosts(){var box=G('postList'),list=sorted();box.textContent='';
+function renderPosts(){var box=G('postList');if(!box)return;var list=sorted();box.textContent='';
  if(!list.length)box.appendChild(el('p','note','No updates yet.'));
- list.forEach(function(x){var a=el('article','post'),t=el('time','',fmtDate(x.date)),d=el('div');t.dateTime=x.date;d.appendChild(el('h3','',x.title));d.appendChild(el('p','',x.body));a.appendChild(t);a.appendChild(d);box.appendChild(a)});
- var al=G('adminList');al.textContent='';
- list.forEach(function(x){var r=el('div','arow'),i=el('div'),s=el('strong','',x.title),sm=el('small','',fmtDate(x.date)),l=el('div','links'),e=el('button','btn','Edit'),d=el('button','btn','Delete');
-  e.type=d.type='button';e.dataset.act='edit';d.dataset.act='del';e.dataset.id=d.dataset.id=x.id;i.appendChild(s);i.appendChild(sm);l.appendChild(e);l.appendChild(d);r.appendChild(i);r.appendChild(l);al.appendChild(r)});
- G('copyData').dataset.copy=JSON.stringify({posts:posts},null,1)}
-function msg(t){G('adminMsg').textContent=t}
-function resetForm(){editing=null;G('pTitle').value='';G('pBody').value='';G('pDate').value=today();G('pSave').textContent='Publish update';G('pCancel').hidden=true}
-var LS='portfolio.admin';
-function cfg(){try{return JSON.parse(localStorage.getItem(LS)||'{}')}catch(e){return {}}}
-function setCfg(o){try{localStorage.setItem(LS,JSON.stringify(o))}catch(e){}}
-function b64(t){var u=new TextEncoder().encode(t),r='';u.forEach(function(c){r+=String.fromCharCode(c)});return btoa(r)}
-async function ghSave(path,obj,say){var c=cfg();
- if(!c.token||!c.repo){say('Add your repository and GitHub token under Settings first.');G('settings').open=true;return}
- var url='https://api.github.com/repos/'+c.repo+'/contents/'+path;
- var H={Authorization:'Bearer '+c.token,Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'};
- say('Publishing…');
- try{var r=await fetch(url,{headers:H,cache:'no-store'}),sha=null;
-  if(r.ok){sha=(await r.json()).sha}else if(r.status!==404){throw {status:r.status}}
-  var body={message:'Update '+path,content:b64(JSON.stringify(obj,null,1))};if(sha)body.sha=sha;
-  var p=await fetch(url,{method:'PUT',headers:H,body:JSON.stringify(body)});
-  if(!p.ok){var j={};try{j=await p.json()}catch(x){}throw {status:p.status,message:j.message}}
-  say('Saved to GitHub. The live site updates in a minute or two.')
- }catch(e){var s=e&&e.status;
-  if(!s&&e instanceof TypeError){say('Could not reach GitHub ('+e.message+'). Check the token has no spaces or odd characters, and turn off ad blockers or privacy shields.');return}
-  say(s===401?'GitHub rejected the token. Check it in Settings.':s===403?'The token is not allowed to write to this repository. It needs Contents: Read and write.':s===404?'GitHub said Not Found. The token probably lacks write access. Set Contents to Read and write for this repository.':s===409||s===422?'The file changed on GitHub. Reload this page and try again.':'Could not save to GitHub'+(e&&e.message?' ('+e.message+')':'')+'.')}}
-function saveAll(){return ghSave('updates.json',{posts:posts},msg)}
-function msgI(t){G('incMsg').textContent=t}
-function saveInc(){return ghSave('status.json',{incidents:incidents},msgI)}
-function checkAdmin(){var c=cfg();G('adminBody').hidden=false;G('sRepo').value=c.repo||'';G('sToken').value='';
- G('adminGate').textContent=c.token&&c.repo?'Signed in with a saved GitHub token on this device.':'Add your repository and GitHub token under Settings to publish updates.';
- if(!G('pDate').value)G('pDate').value=today()}
-G('postForm').addEventListener('submit',function(e){e.preventDefault();
- var t=G('pTitle').value.trim(),b=G('pBody').value.trim(),d=G('pDate').value||today();if(!t||!b)return;
- if(editing){posts.forEach(function(x){if(x.id===editing){x.title=t;x.body=b;x.date=d}})}else posts.push({id:'p'+Date.now(),date:d,title:t,body:b});
- resetForm();renderPosts();saveAll()});
-G('pCancel').addEventListener('click',resetForm);
-G('adminList').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var id=b.dataset.id;
- if(b.dataset.act==='edit'){var x=posts.filter(function(p){return p.id===id})[0];if(!x)return;editing=id;G('pTitle').value=x.title;G('pBody').value=x.body;G('pDate').value=x.date;G('pSave').textContent='Save changes';G('pCancel').hidden=false;G('pTitle').focus()}
- else if(b.dataset.act==='del'){if(b.dataset.armed){posts=posts.filter(function(p){return p.id!==id});if(editing===id)resetForm();renderPosts();saveAll()}else{b.dataset.armed='1';b.textContent='Confirm delete';setTimeout(function(){b.textContent='Delete';delete b.dataset.armed},3000)}}});
-G('sSave').addEventListener('click',function(){var r=G('sRepo').value.trim().replace(/^https?:..github.com./,'').replace(/[/]+$/,''),t=G('sToken').value.trim(),c=cfg();
- if(r)c.repo=r;if(t)c.token=t;setCfg(c);G('sToken').value='';checkAdmin();msg('Settings saved on this device.')});
-G('sClear').addEventListener('click',function(){var c=cfg();delete c.token;setCfg(c);checkAdmin();msg('Token removed from this device.')});
-G('sTest').addEventListener('click',async function(){var c=cfg();if(!c.token||!c.repo){msg('Save your repository and token first.');return}msg('Testing…');
- try{var r=await fetch('https://api.github.com/repos/'+c.repo,{headers:{Authorization:'Bearer '+c.token,Accept:'application/vnd.github+json'}});
-  if(r.ok){var j=await r.json();msg('Connected to '+c.repo+'. This only proves the token can read. To save updates, its Contents permission must be Read and write.')}
-  else msg(r.status===401?'GitHub rejected the token.':r.status===404?'Repository not found. Check the name, and that the token has access to it.':'GitHub replied with an error ('+r.status+').')
- }catch(e){var tk=c.token||'',bad=/[^A-Za-z0-9_]/.test(tk);msg('Could not reach GitHub ('+e.message+'). '+(bad?'Your saved token contains a character that is not a letter, number or underscore, so it was probably copied wrongly. Remove it and paste it again.':'The token looks fine, so a blocker, VPN or network is stopping the request.'))}});
-resetForm();renderPosts();
+ list.forEach(function(x){var a=el('article','post'),t=el('time','',fmtDate(x.date)),d=el('div');t.dateTime=x.date;d.appendChild(el('h3','',x.title));d.appendChild(el('p','',x.body));a.appendChild(t);a.appendChild(d);box.appendChild(a)})}
+renderPosts();
 fetch('updates.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(d){if(d&&Array.isArray(d.posts)){posts=d.posts;renderPosts()}}).catch(function(){});
 var ST=[
  {n:'This website',d:'The page you are looking at',f:function(){return Promise.resolve()}},
@@ -609,28 +487,15 @@ function runChecks(){if(stBusy)return;stBusy=true;if(!stUI)buildStatus();
    if(typeof m==='string'){warn++;rec(2,m,ms)}else rec(1,'Operational',i?ms:0)
   }).catch(function(){bad++;rec(0,'Unreachable',0)})})}
 function setDot(d,c){d.className='dot '+c}
-var incidents=[],editingInc=null;
-function sortedInc(){return incidents.slice().sort(function(a,b){return a.date<b.date?1:a.date>b.date?-1:(a.id<b.id?1:-1)})}
-function renderIncidents(){var box=G('stInc'),al=G('incAdminList'),act=G('stActive'),list=sortedInc();
- box.textContent='';al.textContent='';act.textContent='';
- if(!list.length){box.appendChild(el('p','none','No incidents reported.'));al.appendChild(el('p','note','No incidents yet.'))}
+var incidents=[];
+function renderIncidents(){var box=G('stInc'),act=G('stActive');if(!box||!act)return;box.textContent='';act.textContent='';
+ var list=incidents.slice().sort(function(a,b){return a.date<b.date?1:a.date>b.date?-1:0});
+ if(!list.length){box.appendChild(el('p','none','No incidents reported.'));return}
  var open=list.filter(function(x){return x.status!=='Resolved'});
- if(open.length){var a=el('div','stactive');a.appendChild(el('strong','','Active incident: '+open[0].title));a.appendChild(el('div','',open[0].status+(open[0].body?' \u00b7 '+open[0].body:'')));act.appendChild(a)}
- list.forEach(function(x){var i=el('div','i');i.appendChild(el('strong','',x.title));i.appendChild(el('small','',fmtDate(x.date)+' \u00b7 '+x.status));if(x.body)i.appendChild(el('p','',x.body));box.appendChild(i);
-  var r=el('div','arow'),l=el('div'),k=el('div','links');l.appendChild(el('strong','',x.title));l.appendChild(el('small','',fmtDate(x.date)+' \u00b7 '+x.status));
-  [['Edit','edit'],['Resolve','res'],['Delete','del']].forEach(function(q){if(q[1]==='res'&&x.status==='Resolved')return;var b=el('button','btn',q[0]);b.type='button';b.dataset.act=q[1];b.dataset.id=x.id;k.appendChild(b)});
-  r.appendChild(l);r.appendChild(k);al.appendChild(r)})}
-function resetInc(){editingInc=null;G('iTitle').value='';G('iBody').value='';G('iStatus').value='Investigating';G('iDate').value=today();G('iSave').textContent='Publish incident';G('iCancel').hidden=true}
-G('incForm').addEventListener('submit',function(e){e.preventDefault();var t=G('iTitle').value.trim(),b=G('iBody').value.trim(),st=G('iStatus').value,d=G('iDate').value||today();if(!t)return;
- if(editingInc){incidents.forEach(function(x){if(x.id===editingInc){x.title=t;x.body=b;x.status=st;x.date=d}})}else incidents.push({id:'i'+Date.now(),date:d,title:t,status:st,body:b});
- resetInc();renderIncidents();saveInc()});
-G('iCancel').addEventListener('click',resetInc);
-G('incAdminList').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var id=b.dataset.id,x=incidents.filter(function(q){return q.id===id})[0];if(!x)return;
- if(b.dataset.act==='edit'){editingInc=id;G('iTitle').value=x.title;G('iBody').value=x.body||'';G('iStatus').value=x.status;G('iDate').value=x.date;G('iSave').textContent='Save changes';G('iCancel').hidden=false;G('iTitle').focus()}
- else if(b.dataset.act==='res'){x.status='Resolved';renderIncidents();saveInc()}
- else if(b.dataset.act==='del'){if(b.dataset.armed){incidents=incidents.filter(function(q){return q.id!==id});if(editingInc===id)resetInc();renderIncidents();saveInc()}else{b.dataset.armed='1';b.textContent='Confirm delete';setTimeout(function(){b.textContent='Delete';delete b.dataset.armed},3000)}}});
-function loadIncidents(){resetInc();renderIncidents();fetch('status.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(d){
- if(!d||!Array.isArray(d.incidents))return;incidents=d.incidents.map(function(x,i){return{id:x.id||('i'+i),date:x.date||today(),title:x.title||'Incident',status:x.status||'Resolved',body:x.body||''}});renderIncidents()}).catch(function(){})}
+ if(open.length){var a=el('div','stactive');a.appendChild(el('strong','','Active incident: '+open[0].title));a.appendChild(el('div','',open[0].status+(open[0].body?' · '+open[0].body:'')));act.appendChild(a)}
+ list.forEach(function(x){var i=el('div','i');i.appendChild(el('strong','',x.title));i.appendChild(el('small','',fmtDate(x.date)+' · '+x.status));if(x.body)i.appendChild(el('p','',x.body));box.appendChild(i)})}
+function loadIncidents(){renderIncidents();fetch('status.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(d){
+ if(!d||!Array.isArray(d.incidents))return;incidents=d.incidents.map(function(x,i){return{id:x.id||('i'+i),date:x.date||'',title:x.title||'Incident',status:x.status||'Resolved',body:x.body||''}});renderIncidents()}).catch(function(){})}
 G('stRefresh').addEventListener('click',runChecks);
 setInterval(function(){if(location.hash==='#status')runChecks()},30000);
 loadIncidents();
