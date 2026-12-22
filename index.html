@@ -348,14 +348,6 @@ button.btn{background:none;cursor:pointer;font:inherit;font-size:15px}
  <p class="links" style="margin-top:20px"><a class="btn solid" href="https://yapin.gg/add/16bdaaf024e3" target="_blank" rel="noopener">Order on Yapin’</a></p>
 </section>
 
-<section class="page" data-view="updates" hidden>
- <a class="back" href="#home">← Back to home</a>
- <h1>Updates</h1>
- <p class="note" style="margin-bottom:28px">News about my projects and services, newest first.</p>
- <div id="postList"></div>
- <p class="note" style="margin-top:24px">More updates will be posted here when I release something new.</p>
-</section>
-
 <section class="page" data-view="status" hidden>
  <a class="back" href="#home">← Back to home</a>
  <h1>System status</h1>
@@ -431,13 +423,13 @@ button.btn{background:none;cursor:pointer;font:inherit;font-size:15px}
  <div class="wrap">
   <div>© 2026 Anthony. All rights reserved.<br>@fvie on Yapin’ · anthonydev-1 on GitHub</div>
   <nav class="fnav" aria-label="Site">
-   <a href="#home">Home</a><a href="#commissions">Commissions</a><a href="#updates">Updates</a><a href="#status">Status</a><a href="#contact">Contact</a><a href="#privacy">Privacy Policy</a><a href="#terms">Terms of Use</a>
+   <a href="#home">Home</a><a href="#commissions">Commissions</a><a href="#status">Status</a><a href="#contact">Contact</a><a href="#privacy">Privacy Policy</a><a href="#terms">Terms of Use</a>
   </nav>
  </div>
 </footer>
 
 <script>
-var NAMES={home:'Anthony – Web developer and Yapin’ creator',commissions:'Commissions – Anthony',updates:'Updates – Anthony',status:'Status – Anthony',contact:'Contact – Anthony',privacy:'Privacy Policy – Anthony',terms:'Terms of Use – Anthony'};
+var NAMES={home:'Anthony – Web developer and Yapin’ creator',commissions:'Commissions – Anthony',status:'Status – Anthony',contact:'Contact – Anthony',privacy:'Privacy Policy – Anthony',terms:'Terms of Use – Anthony'};
 function route(){var h=location.hash.slice(1),target=null;
  if(h==='about'||h==='projects'||h==='testimonials'||h==='services'){target=h;h='home'}
  if(!NAMES[h])h='home';
@@ -446,15 +438,6 @@ function route(){var h=location.hash.slice(1),target=null;
  document.title=NAMES[h];if(h==='status')runChecks();
  var el=target&&document.getElementById(target);if(el)el.scrollIntoView();else window.scrollTo(0,0)}
 var G=function(i){return document.getElementById(i)};
-var posts=[];
-function fmtDate(d){try{return new Date(d+'T00:00:00').toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'})}catch(e){return d}}
-function sorted(){return posts.slice().sort(function(a,b){return a.date<b.date?1:a.date>b.date?-1:0})}
-function el(tag,cls,text){var x=document.createElement(tag);if(cls)x.className=cls;if(text!==undefined)x.textContent=text;return x}
-function renderPosts(){var box=G('postList');if(!box)return;var list=sorted();box.textContent='';
- if(!list.length)box.appendChild(el('p','note','No updates yet.'));
- list.forEach(function(x){var a=el('article','post'),t=el('time','',fmtDate(x.date)),d=el('div');t.dateTime=x.date;d.appendChild(el('h3','',x.title));d.appendChild(el('p','',x.body));a.appendChild(t);a.appendChild(d);box.appendChild(a)})}
-renderPosts();
-fetch('updates.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(d){if(d&&Array.isArray(d.posts)){posts=d.posts;renderPosts()}}).catch(function(){});
 var ST=[
  {n:'This website',d:'The page you are looking at',f:function(){return Promise.resolve()}},
  {n:'Updates feed',d:'News posts on the Updates page',f:function(){return fetch('updates.json',{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(){})}},
