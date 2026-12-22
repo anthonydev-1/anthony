@@ -443,7 +443,7 @@ var ST=[
  {n:'This website',d:'The page you are looking at',f:function(){return Promise.resolve()}},
  {n:'Tabpad app',d:'anthonydev-1.github.io/Notepad',f:function(g){return fetch('https://anthonydev-1.github.io/Notepad/',{mode:'no-cors',cache:'no-store',signal:g}).then(function(){})}},
  {n:'GitHub',d:'Code hosting',f:function(g){return fetch('https://www.githubstatus.com/api/v2/status.json',{cache:'no-store',signal:g}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){if(j.status&&j.status.indicator!=='none')return j.status.description})}},
- {n:'Yapin\u2019',d:'yapin.gg',f:function(g){return fetch('https://yapin.gg/',{mode:'no-cors',cache:'no-store',signal:g}).then(function(){})}}
+ {n:'Yapin\u2019',d:'Status page · www.yapin.gg/status',f:function(g){return fetch('https://www.yapin.gg/status',{mode:'no-cors',cache:'no-store',signal:g}).then(function(){})}}
 ];
 var GR=[['Website',[0]],['Apps',[1]],['Services',[2,3]]],SK='portfolio.status',SLOTS=30,stBusy=false,stUI=null,stHist={};
 try{stHist=JSON.parse(localStorage.getItem(SK)||'{}')}catch(e){stHist={}}
