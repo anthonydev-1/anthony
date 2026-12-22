@@ -673,7 +673,7 @@ document.addEventListener('click',function(e){if(!e.target.closest('.nav'))close
   if(!Array.isArray(history.contributions)||!Array.isArray(recent.contributions))throw Error('Unexpected contribution data');
   allDays=history.contributions;yearTotals=history.total||{};
   lastYearDays=recent.contributions;lastYearTotal=(recent.total&&recent.total.lastYear)||0;
-  Object.keys(yearTotals).filter(function(y){return /^\\d{4}$/.test(y)}).sort(function(a,b){return Number(b)-Number(a)}).forEach(function(y){
+  Object.keys(yearTotals).filter(function(y){return /^[0-9]{4}$/.test(y)}).sort(function(a,b){return Number(b)-Number(a)}).forEach(function(y){
    var option=document.createElement('option');option.value=y;option.textContent=y;yearSelect.appendChild(option);
   });
   render(lastYearDays,'last',lastYearTotal);
