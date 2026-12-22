@@ -69,6 +69,13 @@ h1.name{font:600 clamp(56px,10vw,104px)/.95 "Cormorant Garamond",Georgia,serif;m
 .band{margin-top:64px;border:1px solid var(--line);border-radius:16px;padding:36px;display:flex;gap:20px 40px;justify-content:space-between;align-items:center;flex-wrap:wrap}
 .band h2{font:600 34px/1.1 "Cormorant Garamond",Georgia,serif;margin:0 0 6px}
 .band p{margin:0;color:var(--mute);max-width:520px}
+.contrib{margin-top:28px;border:1px solid var(--line);border-radius:16px;padding:24px;background:var(--surface)}
+.contrib-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.contrib-head h3{font:600 28px/1.1 "Cormorant Garamond",Georgia,serif;margin:0}
+.contrib-head a{color:var(--mute);font-size:14px;text-decoration:none}
+.contrib-head a:hover{color:var(--ink)}
+.contrib img{display:block;width:100%;height:auto;max-width:850px;margin:0 auto;filter:var(--chart-filter,none)}
+.contrib-note{color:var(--mute);font-size:13px;margin:12px 0 0}
 /* pages */
 .page{padding:44px 0 0}
 .back{color:var(--mute);text-decoration:none;font-size:15px}
@@ -215,6 +222,14 @@ button.btn{background:none;cursor:pointer;font:inherit;font-size:15px}
     <li>Yapin’ <span>@fvie<button class="copy" type="button" data-copy="@fvie">Copy</button></span></li>
     <li>GitHub <span>anthonydev-1</span></li>
    </ul>
+  </div>
+  <div class="contrib">
+   <div class="contrib-head">
+    <h3>GitHub contributions</h3>
+    <a href="https://github.com/anthonydev-1" target="_blank" rel="noopener">View GitHub profile ↗</a>
+   </div>
+   <img src="https://ghchart.rshah.org/ededeb/anthonydev-1" alt="GitHub contribution activity chart for anthonydev-1" loading="lazy">
+   <p class="contrib-note">My contribution activity over the past year, updated from GitHub.</p>
   </div>
  </section>
 
