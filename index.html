@@ -714,7 +714,7 @@ document.addEventListener('click',function(e){if(!e.target.closest('.nav'))close
 
 // Recent public GitHub activity (the Events API retains up to 30 days).
 (function(){
- var username='anthonydev-1',events=[],shown=0,page=1,loading=false;
+ var username='anthonydev-1',events=[],shown=0,page=1,loading=false,lastBatchLength=0;
  var list=G('activityList'),state=G('activityState'),more=G('activityMore'),refresh=G('activityRefresh');
  if(!list||!state||!more||!refresh)return;
  var relevant={PushEvent:1,PullRequestEvent:1,IssuesEvent:1,IssueCommentEvent:1,PullRequestReviewEvent:1,CommitCommentEvent:1,CreateEvent:1,ReleaseEvent:1,ForkEvent:1,WatchEvent:1};
@@ -755,7 +755,7 @@ document.addEventListener('click',function(e){if(!e.target.closest('.nav'))close
   var usable=events.filter(function(e){return relevant[e.type]});
   var slice=usable.slice(0,shown);
   if(!slice.length){state.textContent='No recent public contribution activity was found.';more.hidden=true;return}
-  state.textContent='Showing '+slice.length+' recent public activities. GitHub’s public Events API only keeps a limited recent history.';
+  state.textContent='Showing '+slice.length+' recent public activities from your public GitHub profile.';
   slice.forEach(function(e){
    var d=describe(e),article=document.createElement('article'),main=document.createElement('div'),title=document.createElement('p'),meta=document.createElement('p'),repo=document.createElement('a'),time=document.createElement('time');
    article.className='contrib-event';main.className='contrib-event-main';title.className='contrib-event-title';meta.className='contrib-event-meta';
@@ -764,21 +764,20 @@ document.addEventListener('click',function(e){if(!e.target.closest('.nav'))close
    time.dateTime=e.created_at||'';time.textContent=dateLabel(e.created_at);
    main.appendChild(title);main.appendChild(meta);article.appendChild(main);article.appendChild(time);list.appendChild(article);
   });
-  more.hidden=shown>=usable.length;
+  more.hidden=shown>=usable.length&&lastBatchLength<100;
  }
  async function load(reset){
   if(loading)return;loading=true;refresh.disabled=true;
-  if(reset){events=[];shown=0;page=1;list.textContent='';state.textContent='Loading recent public activity…';more.hidden=true}
+  if(reset){events=[];shown=0;page=1;lastBatchLength=0;list.textContent='';state.textContent='Loading recent public activity…';more.hidden=true}
   try{
    var response=await fetch('https://api.github.com/users/'+username+'/events/public?per_page=100&page='+page,{headers:{Accept:'application/vnd.github+json'},cache:'no-store'});
    if(!response.ok)throw new Error('GitHub returned '+response.status);
    var batch=await response.json();
    if(!Array.isArray(batch))throw new Error('Unexpected activity response');
-   events=events.concat(batch);page++;
+   events=events.concat(batch);lastBatchLength=batch.length;page++;
    var relevantCount=events.filter(function(e){return relevant[e.type]}).length;
    if(reset)shown=Math.min(15,relevantCount);
    render();
-   more.hidden=shown>=relevantCount||batch.length===0;
    if(batch.length===0&&events.length===0)state.textContent='No recent public activity was found.';
   }catch(err){
    state.textContent='Could not load activity right now. Try again, or view the activity directly on GitHub.';
