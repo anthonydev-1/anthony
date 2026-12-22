@@ -471,15 +471,35 @@ function runChecks(){if(stBusy)return;stBusy=true;if(!stUI)buildStatus();
    if(typeof m==='string'){warn++;rec(2,m,ms)}else rec(1,'Operational',i?ms:0)
   }).catch(function(){bad++;rec(0,'Unreachable',0)})})}
 function setDot(d,c){d.className='dot '+c}
-var incidents=[];
+var incidents=[],incidentSources={github:false,render:false,yapin:false};
 function renderIncidents(){var box=G('stInc'),act=G('stActive');if(!box||!act)return;box.textContent='';act.textContent='';
  var list=incidents.slice().sort(function(a,b){return a.date<b.date?1:a.date>b.date?-1:0});
- if(!list.length){box.appendChild(el('p','none','No incidents reported.'));return}
- var open=list.filter(function(x){return x.status!=='Resolved'});
- if(open.length){var a=el('div','stactive');a.appendChild(el('strong','','Active incident: '+open[0].title));a.appendChild(el('div','',open[0].status+(open[0].body?' · '+open[0].body:'')));act.appendChild(a)}
- list.forEach(function(x){var i=el('div','i');i.appendChild(el('strong','',x.title));i.appendChild(el('small','',fmtDate(x.date)+' · '+x.status));if(x.body)i.appendChild(el('p','',x.body));box.appendChild(i)})}
-function loadIncidents(){renderIncidents();fetch('status.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(d){
- if(!d||!Array.isArray(d.incidents))return;incidents=d.incidents.map(function(x,i){return{id:x.id||('i'+i),date:x.date||'',title:x.title||'Incident',status:x.status||'Resolved',body:x.body||''}});renderIncidents()}).catch(function(){})}
+ if(!list.length){box.appendChild(el('p','none','No incidents reported by GitHub or Render.'));return}
+ var open=list.filter(function(x){return x.status!=='Resolved'&&x.status!=='Postmortem'&&x.status!=='Completed'});
+ if(open.length){var a=el('div','stactive');a.appendChild(el('strong','','Active incident: '+open[0].source+' · '+open[0].title));a.appendChild(el('div','',open[0].status+(open[0].body?' · '+open[0].body:'')));act.appendChild(a)}
+ list.forEach(function(x){var i=el('div','i');i.appendChild(el('strong','',x.source+' · '+x.title));var meta=el('small','',fmtDate(x.date)+' · '+x.status);i.appendChild(meta);if(x.body)i.appendChild(el('p','',x.body));if(x.url){var a=el('a','','View incident');a.href=x.url;a.target='_blank';a.rel='noopener';i.appendChild(a)}box.appendChild(i)})}
+function statusPageIncidents(source,url){return fetch(url,{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('Status feed unavailable');return r.json()}).then(function(d){
+ var rows=Array.isArray(d.incidents)?d.incidents:[];
+ return rows.map(function(x){var updates=Array.isArray(x.incident_updates)?x.incident_updates:[],last=updates.slice().sort(function(a,b){return String(a.created_at||'')<String(b.created_at||'')?1:-1})[0]||{};
+ var raw=x.status||last.status||'Investigating',status=raw.charAt(0).toUpperCase()+raw.slice(1);
+ return{id:source+'-'+x.id,date:x.created_at||last.created_at||'',title:x.name||'Incident',status:status,body:last.body||'',source:source,url:x.shortlink||('https://'+(source==='GitHub'?'www.githubstatus.com':'status.render.com')+'/incidents/'+x.id)}
+ })})}
+function loadIncidents(){renderIncidents();
+ var jobs=[
+  statusPageIncidents('GitHub','https://www.githubstatus.com/api/v2/incidents.json'),
+  statusPageIncidents('Render','https://status.render.com/api/v2/incidents.json')
+ ];
+ Promise.allSettled(jobs).then(function(results){var live=[];
+  results.forEach(function(r){if(r.status==='fulfilled')live=live.concat(r.value)});
+  incidents=live;renderIncidents();
+ });
+ // Keep locally authored Yapin incidents visible until Yapin publishes a verified public incident feed.
+ fetch('status.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(d){
+  if(!d||!Array.isArray(d.incidents))return;
+  var local=d.incidents.map(function(x,i){return{id:x.id||('local-'+i),date:x.date||'',title:x.title||'Incident',status:x.status||'Resolved',body:x.body||'',source:x.source||'Local update',url:x.url||''}});
+  incidents=incidents.concat(local);renderIncidents()
+ }).catch(function(){});
+}
 G('stRefresh').addEventListener('click',runChecks);
 setInterval(function(){if(location.hash==='#status')runChecks()},30000);
 loadIncidents();
