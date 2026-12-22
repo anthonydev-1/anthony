@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GitHub activity – Anthony</title>
+<meta name="description" content="Anthony's public GitHub contribution calendar and recent activity.">
+<meta name="theme-color" content="#0c0c0c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0c0c0c;--surface:#141414;--ink:#ededeb;--mute:#9b9b97;--line:#272726}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "DM Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}.wrap{max-width:1000px;margin:0 auto;padding:0 26px}
+header{border-bottom:1px solid var(--line)}header .wrap{height:66px;display:flex;align-items:center;justify-content:space-between}
+.brand{text-decoration:none;font:600 25px/1 "Cormorant Garamond",Georgia,serif}
+.back{font-size:14px;color:var(--mute);text-decoration:none}.back:hover{color:var(--ink)}
+main{padding:62px 0 90px}h1{font:600 clamp(42px,7vw,66px)/1 "Cormorant Garamond",Georgia,serif;margin:0 0 10px}
+.intro{color:var(--mute);margin:0 0 28px}
+.contrib{border:1px solid var(--line);border-radius:16px;padding:26px;background:var(--surface)}
+.contrib-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.contrib-head h2{font:600 28px/1.1 "Cormorant Garamond",Georgia,serif;margin:0}
+.contrib-head a{color:var(--mute);font-size:14px;text-decoration:none}.contrib-head a:hover{color:var(--ink)}
+.contrib-total{font-size:14px;margin:0 0 14px}
+.contrib-controls{display:flex;align-items:center;gap:10px}.contrib-controls label{font-size:13px;color:var(--mute)}
+.contrib-controls select{font:inherit;font-size:13px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:7px;padding:6px 28px 6px 9px}
+.contrib-calendar-scroll{overflow-x:auto;padding:2px 0 8px;scrollbar-color:var(--mute) transparent}
+.contrib-layout{display:grid;grid-template-columns:28px max-content;gap:8px;min-width:max-content}
+.contrib-weekdays{display:grid;grid-template-rows:repeat(7,11px);gap:3px;padding-top:20px}
+.contrib-weekdays span{font-size:10px;line-height:11px;color:var(--mute)}
+.contrib-calendar{display:flex;flex-direction:column;gap:5px}
+.contrib-months{display:grid;grid-auto-columns:11px;grid-auto-flow:column;gap:3px;height:15px}
+.contrib-months span{font-size:10px;color:var(--mute);white-space:nowrap}
+.contrib-weeks{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,11px);grid-auto-columns:11px;gap:3px}
+.contrib-day{width:11px;height:11px;border-radius:2px;background:#161b22;outline:1px solid rgba(255,255,255,.035);outline-offset:-1px}
+.contrib-day[data-level="1"]{background:#0e4429}.contrib-day[data-level="2"]{background:#006d32}.contrib-day[data-level="3"]{background:#26a641}.contrib-day[data-level="4"]{background:#39d353}
+.contrib-day:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.contrib-legend{display:flex;justify-content:flex-end;align-items:center;gap:5px;color:var(--mute);font-size:11px;margin-top:10px}
+.contrib-legend .contrib-day{display:inline-block;flex:none}
+.contrib-note,.contrib-state{color:var(--mute);font-size:13px;margin:12px 0 0}
+.contrib-state.error{color:#f85149}
+.contrib-activity{margin-top:30px;border-top:1px solid var(--line);padding-top:24px}
+.contrib-activity-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.contrib-activity-head h2{font:600 29px/1.1 "Cormorant Garamond",Georgia,serif;margin:0}
+.contrib-activity-head a{color:var(--mute);font-size:14px;text-decoration:none}
+.contrib-activity-list{border-top:1px solid var(--line)}
+.contrib-event{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 18px;padding:16px 0;border-bottom:1px solid var(--line)}
+.contrib-event-main{min-width:0}.contrib-event-title{font-size:14.5px;font-weight:600;margin:0 0 3px}
+.contrib-event-meta{font-size:13px;color:var(--mute);margin:0}.contrib-event-meta a{color:var(--mute);text-decoration:none;border-bottom:1px solid var(--line)}
+.contrib-event time{font-size:12px;color:var(--mute);white-space:nowrap;padding-top:2px}
+.contrib-activity-actions{display:flex;gap:12px;margin-top:14px}
+.contrib-activity-actions button{font:inherit;font-size:13px;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:8px;padding:7px 12px;cursor:pointer}
+.contrib-activity-actions button:disabled{opacity:.5;cursor:wait}
+footer{border-top:1px solid var(--line);padding:24px 0;color:var(--mute);font-size:13px}
+@media(max-width:600px){.wrap{padding:0 17px}main{padding-top:42px}.contrib{padding:18px 14px}.contrib-event{grid-template-columns:1fr;gap:3px}.contrib-event time{grid-row:1}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="brand" href="index.html">Anthony</a><a class="back" href="index.html">← Back to website</a></div></header>
+<main class="wrap">
+ <h1>GitHub activity</h1>
+ <p class="intro">A closer look at my public contributions, commits and work across GitHub.</p>
+ <section class="contrib" id="githubContributions">
+  <div class="contrib-head"><h2>Contribution calendar</h2><div class="contrib-controls"><label for="contribYear">Period</label><select id="contribYear" aria-label="Choose contribution year"><option value="last">Last year</option></select></div></div>
+  <p class="contrib-total" id="contribTotal" aria-live="polite">Loading contribution activity…</p>
+  <div class="contrib-calendar-scroll"><div class="contrib-layout"><div class="contrib-weekdays" aria-hidden="true"><span></span><span>Mon</span><span></span><span>Wed</span><span></span><span>Fri</span><span></span></div><div class="contrib-calendar"><div class="contrib-months" id="contribMonths"></div><div class="contrib-weeks" id="contribWeeks" role="group" aria-label="Daily GitHub contributions"></div></div></div></div>
+  <div class="contrib-legend" aria-label="Contribution levels"><span>Less</span><i class="contrib-day" data-level="0"></i><i class="contrib-day" data-level="1"></i><i class="contrib-day" data-level="2"></i><i class="contrib-day" data-level="3"></i><i class="contrib-day" data-level="4"></i><span>More</span></div>
+  <p class="contrib-state" id="contribState">Loading your public GitHub contribution calendar…</p>
+  <p class="contrib-note">Select a year or hover over a day to see its contribution count.</p>
+  <div class="contrib-activity" aria-labelledby="contribActivityTitle">
+   <div class="contrib-activity-head"><h2 id="contribActivityTitle">Recent activity</h2><a href="https://github.com/anthonydev-1?tab=activity" target="_blank" rel="noopener">View on GitHub ↗</a></div>
+   <p class="contrib-state" id="activityState" aria-live="polite">Loading recent public activity…</p>
+   <div class="contrib-activity-list" id="activityList"></div>
+   <div class="contrib-activity-actions"><button type="button" id="activityMore" hidden>Show more</button><button type="button" id="activityRefresh">Refresh</button></div>
+  </div>
+ </section>
+</main>
+<footer><div class="wrap">© 2026 Anthony · <a href="https://github.com/anthonydev-1" target="_blank" rel="noopener">GitHub</a></div></footer>
+<script>
+var G=function(i){return document.getElementById(i)};
+// GitHub-style contribution calendar
+(function(){
+ var username='anthonydev-1',allDays=[],yearTotals={},lastYearDays=[],lastYearTotal=0;
+ var yearSelect=G('contribYear'),totalEl=G('contribTotal'),monthsEl=G('contribMonths'),weeksEl=G('contribWeeks'),stateEl=G('contribState');
+ if(!yearSelect||!totalEl||!monthsEl||!weeksEl)return;
+ function dateKey(d){return d.getUTCFullYear()+'-'+String(d.getUTCMonth()+1).padStart(2,'0')+'-'+String(d.getUTCDate()).padStart(2,'0')}
+ function parseDate(s){var p=s.split('-').map(Number);return new Date(Date.UTC(p[0],p[1]-1,p[2]))}
+ function formatDate(s){return parseDate(s).toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric',timeZone:'UTC'})}
+ function addDays(d,n){var x=new Date(d.getTime());x.setUTCDate(x.getUTCDate()+n);return x}
+ function render(days,period,total){
+  var map={},i;days.forEach(function(d){map[d.date]=d});
+  var now=new Date(),start,end,label;
+  if(period==='last'){
+   end=new Date(Date.UTC(now.getUTCFullYear(),now.getUTCMonth(),now.getUTCDate()));
+   start=addDays(end,-364);label='in the last year';
+  }else{
+   var y=Number(period);start=new Date(Date.UTC(y,0,1));end=new Date(Date.UTC(y,11,31));label='in '+y;
+  }
+  var first=addDays(start,-start.getUTCDay()),last=addDays(end,6-end.getUTCDay());
+  var weeks=[],cursor=new Date(first.getTime());
+  while(cursor<=last){var week=[];for(var row=0;row<7;row++){var key=dateKey(cursor);week.push({date:key,day:map[key]||{date:key,count:0,level:0},outside:cursor<start||cursor>end});cursor=addDays(cursor,1)}weeks.push(week)}
+  monthsEl.textContent='';weeksEl.textContent='';
+  var lastMonth='';
+  weeks.forEach(function(week,index){
+   var firstInRange=week.find(function(x){return !x.outside}),monthDate=firstInRange?parseDate(firstInRange.date):parseDate(week[0].date);
+   var monthKey=monthDate.getUTCFullYear()+'-'+monthDate.getUTCMonth();
+   if(monthKey!==lastMonth){
+    var m=document.createElement('span');m.textContent=monthDate.toLocaleDateString('en-US',{month:'short',timeZone:'UTC'});m.style.gridColumn=String(index+1);monthsEl.appendChild(m);lastMonth=monthKey;
+   }
+   week.forEach(function(item){
+    var cell=document.createElement('div');
+    if(item.outside){cell.className='contrib-day';cell.style.visibility='hidden';cell.setAttribute('aria-hidden','true')}
+    else{
+     var count=Number(item.day.count)||0,level=Math.max(0,Math.min(4,Number(item.day.level)||0));
+     cell.className='contrib-day';cell.dataset.level=String(level);
+     var detail=count+' contribution'+(count===1?'':'s')+' on '+formatDate(item.date);
+     cell.title=detail;cell.setAttribute('aria-label',detail);cell.tabIndex=0;
+    }
+    weeksEl.appendChild(cell);
+   });
+  });
+  totalEl.textContent=Number(total||0).toLocaleString('en-US')+' contributions '+label;
+  stateEl.textContent='Each square represents one day. Select a square or hover over it for the exact count.';
+ }
+ function showError(){totalEl.textContent='Contribution data is unavailable right now.';stateEl.textContent='GitHub contribution data could not be loaded. You can still view it on your GitHub profile.';stateEl.classList.add('error');weeksEl.textContent='';monthsEl.textContent=''}
+ yearSelect.addEventListener('change',function(){
+  var p=this.value;
+  if(p==='last'){render(lastYearDays,'last',lastYearTotal);return}
+  var selected=allDays.filter(function(d){return d.date.slice(0,4)===p});
+  render(selected,p,yearTotals[p]||0);
+ });
+ Promise.all([
+  fetch('https://github-contributions-api.jogruber.de/v4/'+username+'?y=all').then(function(r){if(!r.ok)throw Error('Contribution history request failed');return r.json()}),
+  fetch('https://github-contributions-api.jogruber.de/v4/'+username+'?y=last').then(function(r){if(!r.ok)throw Error('Last-year request failed');return r.json()})
+ ]).then(function(results){
+  var history=results[0],recent=results[1];
+  if(!Array.isArray(history.contributions)||!Array.isArray(recent.contributions))throw Error('Unexpected contribution data');
+  allDays=history.contributions;yearTotals=history.total||{};
+  lastYearDays=recent.contributions;lastYearTotal=(recent.total&&recent.total.lastYear)||0;
+  Object.keys(yearTotals).filter(function(y){return /^[0-9]{4}$/.test(y)}).sort(function(a,b){return Number(b)-Number(a)}).forEach(function(y){
+   var option=document.createElement('option');option.value=y;option.textContent=y;yearSelect.appendChild(option);
+  });
+  render(lastYearDays,'last',lastYearTotal);
+  stateEl.classList.remove('error');
+  stateEl.textContent='Updated from the public GitHub contribution calendar. Data may be cached by the data provider for up to an hour.';
+ }).catch(function(){showError()});
+})();
+
+
+
+// Recent public GitHub activity (the Events API retains up to 30 days).
+(function(){
+ var username='anthonydev-1',events=[],shown=0,page=1,loading=false,lastBatchLength=0;
+ var list=G('activityList'),state=G('activityState'),more=G('activityMore'),refresh=G('activityRefresh');
+ if(!list||!state||!more||!refresh)return;
+ var relevant={PushEvent:1,PullRequestEvent:1,IssuesEvent:1,IssueCommentEvent:1,PullRequestReviewEvent:1,CommitCommentEvent:1,CreateEvent:1,ReleaseEvent:1,ForkEvent:1,WatchEvent:1};
+ function dateLabel(value){
+  var d=new Date(value);
+  if(isNaN(d.getTime()))return value||'';
+  return d.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})+' · '+d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});
+ }
+ function describe(e){
+  var p=e.payload||{},action=p.action||'',name=e.repo&&e.repo.name?e.repo.name:'GitHub repository',title='',kind='';
+  if(e.type==='PushEvent'){
+   var n=Number(p.size)||0,branch=(p.ref||'').replace(/^refs\/heads\//,'');
+   title='Pushed '+n+' commit'+(n===1?'':'s')+(branch?' to '+branch:'');
+   kind='Commits';
+  }else if(e.type==='PullRequestEvent'){
+   title=(action?action.charAt(0).toUpperCase()+action.slice(1):'Updated')+' pull request'+(p.number?' #'+p.number:'');
+   if(p.pull_request&&p.pull_request.title)title+=' · '+p.pull_request.title;
+   kind='Pull request';
+  }else if(e.type==='IssuesEvent'){
+   title=(action?action.charAt(0).toUpperCase()+action.slice(1):'Updated')+' issue'+(p.issue&&p.issue.number?' #'+p.issue.number:'');
+   if(p.issue&&p.issue.title)title+=' · '+p.issue.title;
+   kind='Issue';
+  }else if(e.type==='IssueCommentEvent'){
+   title='Commented on '+(p.issue&&p.issue.title?'“'+p.issue.title+'”':'an issue');
+   kind='Issue comment';
+  }else if(e.type==='PullRequestReviewEvent'){
+   title='Reviewed '+(p.pull_request&&p.pull_request.title?'“'+p.pull_request.title+'”':'a pull request');
+   kind='Code review';
+  }else if(e.type==='CommitCommentEvent'){title='Commented on a commit';kind='Commit comment'}
+  else if(e.type==='CreateEvent'){title='Created '+(p.ref_type||'a repository item')+(p.ref?' · '+p.ref:'');kind='Created'}
+  else if(e.type==='ReleaseEvent'){title=(action==='published'?'Published':'Updated')+' a release';kind='Release'}
+  else if(e.type==='ForkEvent'){title='Forked the repository';kind='Fork'}
+  else if(e.type==='WatchEvent'){title='Starred the repository';kind='Star'}
+  return {title:title,kind:kind,repo:name};
+ }
+ function render(){
+  list.textContent='';
+  var usable=events.filter(function(e){return relevant[e.type]});
+  var slice=usable.slice(0,shown);
+  if(!slice.length){state.textContent='No recent public contribution activity was found.';more.hidden=true;return}
+  state.textContent='Showing '+slice.length+' recent public activities from your public GitHub profile.';
+  slice.forEach(function(e){
+   var d=describe(e),article=document.createElement('article'),main=document.createElement('div'),title=document.createElement('p'),meta=document.createElement('p'),repo=document.createElement('a'),time=document.createElement('time');
+   article.className='contrib-event';main.className='contrib-event-main';title.className='contrib-event-title';meta.className='contrib-event-meta';
+   title.textContent=d.title;repo.href='https://github.com/'+d.repo;repo.target='_blank';repo.rel='noopener';repo.textContent=d.repo;
+   meta.appendChild(document.createTextNode(d.kind+' · '));meta.appendChild(repo);
+   time.dateTime=e.created_at||'';time.textContent=dateLabel(e.created_at);
+   main.appendChild(title);main.appendChild(meta);article.appendChild(main);article.appendChild(time);list.appendChild(article);
+  });
+  more.hidden=shown>=usable.length&&lastBatchLength<100;
+ }
+ async function load(reset){
+  if(loading)return;loading=true;refresh.disabled=true;
+  if(reset){events=[];shown=0;page=1;lastBatchLength=0;list.textContent='';state.textContent='Loading recent public activity…';more.hidden=true}
+  try{
+   var response=await fetch('https://api.github.com/users/'+username+'/events/public?per_page=100&page='+page,{headers:{Accept:'application/vnd.github+json'},cache:'no-store'});
+   if(!response.ok)throw new Error('GitHub returned '+response.status);
+   var batch=await response.json();
+   if(!Array.isArray(batch))throw new Error('Unexpected activity response');
+   events=events.concat(batch);lastBatchLength=batch.length;page++;
+   var relevantCount=events.filter(function(e){return relevant[e.type]}).length;
+   if(reset)shown=Math.min(15,relevantCount);
+   render();
+   if(batch.length===0&&events.length===0)state.textContent='No recent public activity was found.';
+  }catch(err){
+   state.textContent='Could not load activity right now. Try again, or view the activity directly on GitHub.';
+   if(!events.length)list.textContent='';
+  }finally{loading=false;refresh.disabled=false}
+ }
+ more.addEventListener('click',function(){
+  var count=events.filter(function(e){return relevant[e.type]}).length;
+  if(shown<count){shown=Math.min(shown+15,count);render()}
+  else{load(false)}
+ });
+ refresh.addEventListener('click',function(){load(true)});
+ load(true);
+})();
+
+
+</script>
+</body></html>
