@@ -98,6 +98,23 @@ h1.name{font:600 clamp(56px,10vw,104px)/.95 "Cormorant Garamond",Georgia,serif;m
 .contrib-state{color:var(--mute);font-size:13px;margin:8px 0}
 .contrib-state.error{color:#f85149}
 @media(max-width:600px){.contrib{padding:18px 14px}.contrib-head h3{font-size:25px}}
+.contrib-activity{margin-top:26px;border-top:1px solid var(--line);padding-top:22px}
+.contrib-activity-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.contrib-activity-head h4{font:600 24px/1.1 "Cormorant Garamond",Georgia,serif;margin:0}
+.contrib-activity-list{border-top:1px solid var(--line)}
+.contrib-event{display:grid;grid-template-columns: minmax(0,1fr) auto;gap:8px 18px;padding:16px 0;border-bottom:1px solid var(--line)}
+.contrib-event-main{min-width:0}
+.contrib-event-title{font-size:14.5px;font-weight:600;margin:0 0 3px}
+.contrib-event-meta{font-size:13px;color:var(--mute);margin:0}
+.contrib-event-meta a{color:var(--mute);text-decoration:none;border-bottom:1px solid var(--line)}
+.contrib-event-meta a:hover{color:var(--ink)}
+.contrib-event time{font-size:12px;color:var(--mute);white-space:nowrap;padding-top:2px}
+.contrib-activity-actions{display:flex;align-items:center;gap:12px;margin-top:14px}
+.contrib-activity-actions button{font:inherit;font-size:13px;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:8px;padding:7px 12px;cursor:pointer}
+.contrib-activity-actions button:hover{border-color:var(--ink)}
+.contrib-activity-actions button:disabled{opacity:.5;cursor:wait}
+@media(max-width:600px){.contrib-event{grid-template-columns:1fr;gap:3px}.contrib-event time{grid-row:1}.contrib-activity-head h4{font-size:22px}}
+
 /* pages */
 .page{padding:44px 0 0}
 .back{color:var(--mute);text-decoration:none;font-size:15px}
@@ -270,6 +287,18 @@ button.btn{background:none;cursor:pointer;font:inherit;font-size:15px}
    </div>
    <p class="contrib-state" id="contribState">Loading your public GitHub contribution calendar…</p>
    <p class="contrib-note">Select a year or hover over a day to see its contribution count. Data refreshes from GitHub’s public contribution calendar.</p>
+   <div class="contrib-activity" aria-labelledby="contribActivityTitle">
+    <div class="contrib-activity-head">
+     <h4 id="contribActivityTitle">Recent activity</h4>
+     <a href="https://github.com/anthonydev-1?tab=activity" target="_blank" rel="noopener">View on GitHub ↗</a>
+    </div>
+    <p class="contrib-state" id="activityState" aria-live="polite">Loading recent public activity…</p>
+    <div class="contrib-activity-list" id="activityList"></div>
+    <div class="contrib-activity-actions">
+     <button type="button" id="activityMore" hidden>Show more</button>
+     <button type="button" id="activityRefresh">Refresh</button>
+    </div>
+   </div>
   </div>
  </section>
 
@@ -680,6 +709,89 @@ document.addEventListener('click',function(e){if(!e.target.closest('.nav'))close
   stateEl.classList.remove('error');
   stateEl.textContent='Updated from the public GitHub contribution calendar. Data may be cached by the data provider for up to an hour.';
  }).catch(function(){showError()});
+})();
+
+
+// Recent public GitHub activity (the Events API retains up to 30 days).
+(function(){
+ var username='anthonydev-1',events=[],shown=0,page=1,loading=false;
+ var list=G('activityList'),state=G('activityState'),more=G('activityMore'),refresh=G('activityRefresh');
+ if(!list||!state||!more||!refresh)return;
+ var relevant={PushEvent:1,PullRequestEvent:1,IssuesEvent:1,IssueCommentEvent:1,PullRequestReviewEvent:1,CommitCommentEvent:1,CreateEvent:1,ReleaseEvent:1,ForkEvent:1,WatchEvent:1};
+ function dateLabel(value){
+  var d=new Date(value);
+  if(isNaN(d.getTime()))return value||'';
+  return d.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})+' · '+d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});
+ }
+ function describe(e){
+  var p=e.payload||{},action=p.action||'',name=e.repo&&e.repo.name?e.repo.name:'GitHub repository',title='',kind='';
+  if(e.type==='PushEvent'){
+   var n=Number(p.size)||0,branch=(p.ref||'').replace(/^refs\/heads\//,'');
+   title='Pushed '+n+' commit'+(n===1?'':'s')+(branch?' to '+branch:'');
+   kind='Commits';
+  }else if(e.type==='PullRequestEvent'){
+   title=(action?action.charAt(0).toUpperCase()+action.slice(1):'Updated')+' pull request'+(p.number?' #'+p.number:'');
+   if(p.pull_request&&p.pull_request.title)title+=' · '+p.pull_request.title;
+   kind='Pull request';
+  }else if(e.type==='IssuesEvent'){
+   title=(action?action.charAt(0).toUpperCase()+action.slice(1):'Updated')+' issue'+(p.issue&&p.issue.number?' #'+p.issue.number:'');
+   if(p.issue&&p.issue.title)title+=' · '+p.issue.title;
+   kind='Issue';
+  }else if(e.type==='IssueCommentEvent'){
+   title='Commented on '+(p.issue&&p.issue.title?'“'+p.issue.title+'”':'an issue');
+   kind='Issue comment';
+  }else if(e.type==='PullRequestReviewEvent'){
+   title='Reviewed '+(p.pull_request&&p.pull_request.title?'“'+p.pull_request.title+'”':'a pull request');
+   kind='Code review';
+  }else if(e.type==='CommitCommentEvent'){title='Commented on a commit';kind='Commit comment'}
+  else if(e.type==='CreateEvent'){title='Created '+(p.ref_type||'a repository item')+(p.ref?' · '+p.ref:'');kind='Created'}
+  else if(e.type==='ReleaseEvent'){title=(action==='published'?'Published':'Updated')+' a release';kind='Release'}
+  else if(e.type==='ForkEvent'){title='Forked the repository';kind='Fork'}
+  else if(e.type==='WatchEvent'){title='Starred the repository';kind='Star'}
+  return {title:title,kind:kind,repo:name};
+ }
+ function render(){
+  list.textContent='';
+  var usable=events.filter(function(e){return relevant[e.type]});
+  var slice=usable.slice(0,shown);
+  if(!slice.length){state.textContent='No recent public contribution activity was found.';more.hidden=true;return}
+  state.textContent='Showing '+slice.length+' recent public activities. GitHub’s public Events API only keeps a limited recent history.';
+  slice.forEach(function(e){
+   var d=describe(e),article=document.createElement('article'),main=document.createElement('div'),title=document.createElement('p'),meta=document.createElement('p'),repo=document.createElement('a'),time=document.createElement('time');
+   article.className='contrib-event';main.className='contrib-event-main';title.className='contrib-event-title';meta.className='contrib-event-meta';
+   title.textContent=d.title;repo.href='https://github.com/'+d.repo;repo.target='_blank';repo.rel='noopener';repo.textContent=d.repo;
+   meta.appendChild(document.createTextNode(d.kind+' · '));meta.appendChild(repo);
+   time.dateTime=e.created_at||'';time.textContent=dateLabel(e.created_at);
+   main.appendChild(title);main.appendChild(meta);article.appendChild(main);article.appendChild(time);list.appendChild(article);
+  });
+  more.hidden=shown>=usable.length;
+ }
+ async function load(reset){
+  if(loading)return;loading=true;refresh.disabled=true;
+  if(reset){events=[];shown=0;page=1;list.textContent='';state.textContent='Loading recent public activity…';more.hidden=true}
+  try{
+   var response=await fetch('https://api.github.com/users/'+username+'/events/public?per_page=100&page='+page,{headers:{Accept:'application/vnd.github+json'},cache:'no-store'});
+   if(!response.ok)throw new Error('GitHub returned '+response.status);
+   var batch=await response.json();
+   if(!Array.isArray(batch))throw new Error('Unexpected activity response');
+   events=events.concat(batch);page++;
+   var relevantCount=events.filter(function(e){return relevant[e.type]}).length;
+   if(reset)shown=Math.min(15,relevantCount);
+   render();
+   more.hidden=shown>=relevantCount||batch.length===0;
+   if(batch.length===0&&events.length===0)state.textContent='No recent public activity was found.';
+  }catch(err){
+   state.textContent='Could not load activity right now. Try again, or view the activity directly on GitHub.';
+   if(!events.length)list.textContent='';
+  }finally{loading=false;refresh.disabled=false}
+ }
+ more.addEventListener('click',function(){
+  var count=events.filter(function(e){return relevant[e.type]}).length;
+  if(shown<count){shown=Math.min(shown+15,count);render()}
+  else{load(false)}
+ });
+ refresh.addEventListener('click',function(){load(true)});
+ load(true);
 })();
 
 window.addEventListener('hashchange',function(){route();closeM()});route();
