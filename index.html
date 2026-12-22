@@ -236,6 +236,19 @@ button.btn{background:none;cursor:pointer;font:inherit;font-size:15px}
 .inc .i strong{display:block}.inc .i small{color:var(--mute)}.inc .i p{margin:6px 0 0;color:var(--mute)}
 .inc .none{padding:18px 0;margin:0;color:var(--mute)}
 @media (max-width:760px){.post{grid-template-columns:1fr}.post time{padding:0}.menu{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:2px;background:var(--bg);border-bottom:1px solid var(--line);padding:8px 28px 18px}.menu.open{display:flex}.menu a{padding:12px 4px;font-size:17px}.menu .cta{margin:8px 0 0;text-align:center}.menu-btn{display:inline-flex}}
+@media (max-width:760px){
+ .nav .wrap{height:60px;gap:12px}
+ .menu{display:none;position:absolute;top:calc(100% + 8px);left:14px;right:14px;max-height:calc(100dvh - 86px);overflow-y:auto;flex-direction:column;align-items:stretch;gap:5px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px;box-shadow:0 18px 50px rgba(0,0,0,.28)}
+ .menu.open{display:flex}
+ .menu a{display:flex;align-items:center;min-height:44px;padding:10px 12px;font-size:15px;border-radius:9px}
+ .menu a:hover,.menu a.on{background:var(--bg)}
+ .menu .cta{justify-content:center;margin:4px 0 0;min-height:46px;background:var(--btn);color:var(--btnink)}
+ .menu .command-trigger{min-height:44px;width:100%;text-align:left;padding:10px 12px;font-size:14px}
+ .menu-btn{display:inline-flex;flex:none}
+ .menu-btn[aria-expanded="true"]{background:var(--surface);border-color:var(--mute)}
+}
+@media (max-width:380px){.nav .wrap{padding-left:18px;padding-right:18px}.menu{left:10px;right:10px}}
+
 @media (max-width:760px){.hero{grid-template-columns:1fr;gap:24px;padding-top:56px}.pfp{width:124px;height:124px}}
 </style>
 </head>
