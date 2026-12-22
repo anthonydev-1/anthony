@@ -223,7 +223,6 @@ button.btn{background:none;cursor:pointer;font:inherit;font-size:15px}
    <a href="#about" data-nav="about">About</a>
    <a href="#projects" data-nav="projects">Projects</a>
    <a href="#commissions" data-nav="commissions">Commissions</a>
-   <a href="#updates" data-nav="updates">Updates</a>
    <a href="activity.html">Activity</a><a href="#contact" data-nav="contact">Contact</a>
    <a class="cta" href="#commissions">Order</a>
   </div>
@@ -438,14 +437,15 @@ function route(){var h=location.hash.slice(1),target=null;
  document.title=NAMES[h];if(h==='status')runChecks();
  var el=target&&document.getElementById(target);if(el)el.scrollIntoView();else window.scrollTo(0,0)}
 var G=function(i){return document.getElementById(i)};
+function el(tag,cls,text){var x=document.createElement(tag);if(cls)x.className=cls;if(text!==undefined)x.textContent=text;return x}
+function fmtDate(d){try{return new Date(d+'T00:00:00').toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'})}catch(e){return d}}
 var ST=[
  {n:'This website',d:'The page you are looking at',f:function(){return Promise.resolve()}},
- {n:'Updates feed',d:'News posts on the Updates page',f:function(){return fetch('updates.json',{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(){})}},
  {n:'Tabpad app',d:'anthonydev-1.github.io/Notepad',f:function(g){return fetch('https://anthonydev-1.github.io/Notepad/',{mode:'no-cors',cache:'no-store',signal:g}).then(function(){})}},
- {n:'GitHub',d:'Code hosting, and where updates are saved',f:function(g){return fetch('https://www.githubstatus.com/api/v2/status.json',{cache:'no-store',signal:g}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){if(j.status&&j.status.indicator!=='none')return j.status.description})}},
+ {n:'GitHub',d:'Code hosting',f:function(g){return fetch('https://www.githubstatus.com/api/v2/status.json',{cache:'no-store',signal:g}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){if(j.status&&j.status.indicator!=='none')return j.status.description})}},
  {n:'Yapin\u2019',d:'yapin.gg',f:function(g){return fetch('https://yapin.gg/',{mode:'no-cors',cache:'no-store',signal:g}).then(function(){})}}
 ];
-var GR=[['Website',[0,1]],['Apps',[2]],['Services',[3,4]]],SK='portfolio.status',SLOTS=30,stBusy=false,stUI=null,stHist={};
+var GR=[['Website',[0]],['Apps',[1]],['Services',[2,3]]],SK='portfolio.status',SLOTS=30,stBusy=false,stUI=null,stHist={};
 try{stHist=JSON.parse(localStorage.getItem(SK)||'{}')}catch(e){stHist={}}
 function drawBars(box,arr){box.textContent='';for(var i=0;i<SLOTS;i++){var v=arr[arr.length-SLOTS+i],b=document.createElement('i');if(v!==undefined){b.className=v===1?'ok':v===2?'warn':'bad';b.title=v===1?'Operational':v===2?'Issue':'Unreachable'}box.appendChild(b)}}
 function buildStatus(){var root=G('stGroups');root.textContent='';stUI=[];
