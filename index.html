@@ -115,6 +115,30 @@ h1.name{font:600 clamp(56px,10vw,104px)/.95 "Cormorant Garamond",Georgia,serif;m
 .contrib-activity-actions button:disabled{opacity:.5;cursor:wait}
 @media(max-width:600px){.contrib-event{grid-template-columns:1fr;gap:3px}.contrib-event time{grid-row:1}.contrib-activity-head h4{font-size:22px}}
 
+
+/* currently building + command palette */
+.build-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.build-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:10px;transition:border-color .2s}
+.build-card:hover{border-color:var(--mute)}
+.build-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.build-state{font-size:12px;color:var(--mute);border:1px solid var(--line);border-radius:99px;padding:3px 10px}
+.build-card h3{font:600 29px/1.1 "Cormorant Garamond",Georgia,serif;margin:0}
+.build-card p{margin:0;color:var(--mute);font-size:14.5px}
+.build-card .links{margin-top:8px}
+.command-trigger{font:inherit;font-size:13px;color:var(--mute);background:transparent;border:1px solid var(--line);border-radius:8px;padding:7px 10px;cursor:pointer}
+.command-trigger:hover{color:var(--ink);border-color:var(--mute)}
+.command-overlay{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.68);backdrop-filter:blur(5px);display:none;align-items:flex-start;justify-content:center;padding: min(16vh,120px) 18px 24px}
+.command-overlay.open{display:flex}
+.command-box{width:min(560px,100%);background:var(--surface);border:1px solid var(--line);border-radius:15px;box-shadow:0 24px 80px rgba(0,0,0,.4);overflow:hidden}
+.command-search{width:100%;font:inherit;font-size:16px;color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--line);padding:17px 19px;outline:none}
+.command-results{max-height: min(55vh,420px);overflow:auto;padding:7px}
+.command-item{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;font:inherit;color:var(--ink);background:transparent;border:0;border-radius:8px;padding:11px 12px;cursor:pointer}
+.command-item:hover,.command-item:focus-visible{background:var(--bg);outline:none}
+.command-item small{color:var(--mute);font-size:12px}
+.command-empty{padding:18px;color:var(--mute);font-size:14px}
+.command-foot{border-top:1px solid var(--line);padding:9px 14px;color:var(--mute);font-size:11px}
+@media(max-width:760px){.command-trigger{width:100%;text-align:left}.command-overlay{padding-top:10vh}}
+
 /* pages */
 .page{padding:44px 0 0}
 .back{color:var(--mute);text-decoration:none;font-size:15px}
@@ -224,6 +248,7 @@ button.btn{background:none;cursor:pointer;font:inherit;font-size:15px}
    <a href="#projects" data-nav="projects">Projects</a>
    <a href="#commissions" data-nav="commissions">Commissions</a>
    <a href="activity.html">Activity</a><a href="#contact" data-nav="contact">Contact</a>
+   <button class="command-trigger" id="commandOpen" type="button">Search <span aria-hidden="true">⌘K</span></button>
    <a class="cta" href="#commissions">Order</a>
   </div>
   <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h16M3 11h16M3 16h16"/></svg></button>
@@ -245,6 +270,25 @@ button.btn{background:none;cursor:pointer;font:inherit;font-size:15px}
    </div>
   </div>
  </header>
+
+ <section class="sec" id="building">
+  <h2>Currently building</h2>
+  <p class="intro">A few things I’m actively developing and improving.</p>
+  <div class="build-grid">
+   <article class="build-card">
+    <div class="build-top"><span class="build-state">Ongoing project</span><span class="kind">Yapin</span></div>
+    <h3>YapGuard</h3>
+    <p>A moderation and community bot for Yapin, with a public bot page and a web dashboard/status experience.</p>
+    <div class="links"><a class="btn solid" href="https://yapin.gg/bot/1d2f2074-cf0e-4979-8ddc-bf6184338ef6" target="_blank" rel="noopener">View bot</a><a class="btn" href="https://github.com/anthonydev-1/yapguardweb" target="_blank" rel="noopener">GitHub</a></div>
+   </article>
+   <article class="build-card">
+    <div class="build-top"><span class="build-state">Ongoing project</span><span class="kind">Web app</span></div>
+    <h3>Speedtest</h3>
+    <p>A connection-testing website focused on useful results for everyday browsing, streaming and gaming.</p>
+    <div class="links"><a class="btn solid" href="https://speedtest-03u9.onrender.com/" target="_blank" rel="noopener">Open app</a><a class="btn" href="https://github.com/anthonydev-1/speedtest" target="_blank" rel="noopener">GitHub</a></div>
+   </article>
+  </div>
+ </section>
 
  <section class="sec" id="about">
   <h2>About</h2>
@@ -418,6 +462,16 @@ button.btn{background:none;cursor:pointer;font:inherit;font-size:15px}
 
 </div>
 
+
+<div class="command-overlay" id="commandOverlay" role="dialog" aria-modal="true" aria-label="Quick navigation">
+ <div class="command-box">
+  <input class="command-search" id="commandSearch" type="search" placeholder="Search pages and actions…" autocomplete="off" aria-label="Search pages and actions">
+  <div class="command-results" id="commandResults"></div>
+  <div class="command-foot">Enter to open · Esc to close · Ctrl K to search</div>
+ </div>
+</div>
+
+
 <footer>
  <div class="wrap">
   <div>© 2026 Anthony. All rights reserved.<br>@fvie on Yapin’ · anthonydev-1 on GitHub</div>
@@ -507,6 +561,37 @@ document.addEventListener('click',function(e){if(!e.target.closest('.nav'))close
  function done(){b.textContent='Copied!';setTimeout(function(){b.textContent=old},1500)}
  function fb(){var a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(x){b.textContent='Press Ctrl+C'}a.remove()}
  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done).catch(fb)}else fb()});
+
+
+var commandItems=[
+ {name:'Home',detail:'Go to the homepage',href:'#home'},
+ {name:'About',detail:'About Anthony',href:'#about'},
+ {name:'Projects',detail:'Browse projects',href:'#projects'},
+ {name:'Currently building',detail:'See active projects',href:'#building'},
+ {name:'Commissions',detail:'Packages and pricing',href:'#commissions'},
+ {name:'System status',detail:'Service health and incidents',href:'#status'},
+ {name:'GitHub activity',detail:'Contributions and recent work',href:'activity.html'},
+ {name:'Contact',detail:'Get in touch',href:'#contact'},
+ {name:'GitHub profile',detail:'Open anthonydev-1',href:'https://github.com/anthonydev-1'}
+];
+var commandOverlay=G('commandOverlay'),commandSearch=G('commandSearch'),commandResults=G('commandResults'),commandOpen=G('commandOpen'),commandIndex=0;
+function renderCommands(){
+ var q=(commandSearch.value||'').trim().toLowerCase(),matches=commandItems.filter(function(x){return (x.name+' '+x.detail).toLowerCase().indexOf(q)!==-1});
+ commandResults.textContent='';commandIndex=0;
+ if(!matches.length){commandResults.appendChild(el('div','command-empty','No matching pages or actions.'));return}
+ matches.forEach(function(item,i){var b=el('button','command-item'),left=el('span','',item.name),right=el('small','',item.detail);b.type='button';b.appendChild(left);b.appendChild(right);b.addEventListener('click',function(){if(item.href.indexOf('http')===0)window.open(item.href,'_blank','noopener');else location.href=item.href;closeCommands()});commandResults.appendChild(b)});
+}
+function openCommands(){commandOverlay.classList.add('open');commandSearch.value='';renderCommands();setTimeout(function(){commandSearch.focus()},0)}
+function closeCommands(){commandOverlay.classList.remove('open');if(commandOpen)commandOpen.focus()}
+if(commandOpen)commandOpen.addEventListener('click',openCommands);
+if(commandSearch)commandSearch.addEventListener('input',renderCommands);
+if(commandOverlay)commandOverlay.addEventListener('click',function(e){if(e.target===commandOverlay)closeCommands()});
+document.addEventListener('keydown',function(e){
+ if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();if(commandOverlay.classList.contains('open'))closeCommands();else openCommands();return}
+ if(!commandOverlay.classList.contains('open'))return;
+ if(e.key==='Escape'){closeCommands();return}
+ if(e.key==='Enter'){var first=commandResults.querySelector('.command-item');if(first)first.click()}
+});
 
 window.addEventListener('hashchange',function(){route();closeM()});route();
 </script>
