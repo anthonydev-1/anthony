@@ -99,6 +99,13 @@ def main():
     previous_services = {item.get("id"): item for item in previous_data.get("services", [])}
     now = datetime.now(timezone.utc).isoformat()
     services = [check_service(item, previous_services.get(item["id"], {})) for item in SERVICES]
+    services.append({
+        "id": "tasktrack", "name": "TaskTrack",
+        "description": "Project repository · no live deployment configured",
+        "status": "not_monitored", "response_ms": None, "checked_at": now,
+        "detail": "Not monitored because no live app URL is configured",
+        "history": [], "failure_count": 0, "success_count": 0,
+    })
 
     incidents = [item for item in previous_data.get("incidents", []) if item.get("source") == "Monitor"]
     for service in services:
