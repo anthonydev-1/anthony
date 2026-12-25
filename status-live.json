@@ -1,11 +1,23 @@
 {
-  "updated_at": "2026-12-25T20:58:52.212790+00:00",
-  "overall": "operational",
+  "updated_at": "2026-12-25T20:59:30.135Z",
+  "overall": "unknown",
   "services": [
+    {
+      "id": "website",
+      "name": "Anthony website",
+      "description": "Hosted on Render",
+      "status": "unknown",
+      "response_ms": null,
+      "checked_at": null,
+      "detail": "Waiting for the next scheduled check",
+      "history": [],
+      "failure_count": 0,
+      "success_count": 0
+    },
     {
       "id": "tally",
       "name": "Tally Calculator",
-      "description": "anthonydev-1.github.io/Tallycalculator",
+      "description": "Hosted on GitHub Pages",
       "status": "operational",
       "response_ms": 110,
       "checked_at": "2026-12-25T20:58:52.322906+00:00",
@@ -18,9 +30,21 @@
       "success_count": 2
     },
     {
+      "id": "tasktrack",
+      "name": "TaskTrack",
+      "description": "Source code hosted on GitHub · no live deployment URL configured",
+      "status": "not_monitored",
+      "response_ms": null,
+      "checked_at": "2026-12-25T20:58:52.212790+00:00",
+      "detail": "Not monitored because no live app URL is configured",
+      "history": [],
+      "failure_count": 0,
+      "success_count": 0
+    },
+    {
       "id": "tabpad",
       "name": "Tabpad",
-      "description": "anthonydev-1.github.io/Notepad",
+      "description": "Hosted on GitHub Pages",
       "status": "operational",
       "response_ms": 50,
       "checked_at": "2026-12-25T20:58:52.373400+00:00",
@@ -33,13 +57,37 @@
       "success_count": 2
     },
     {
-      "id": "tasktrack",
-      "name": "TaskTrack",
-      "description": "Project repository · no live deployment configured",
-      "status": "not_monitored",
+      "id": "github",
+      "name": "GitHub",
+      "description": "GitHub hosting and platform status",
+      "status": "unknown",
       "response_ms": null,
-      "checked_at": "2026-12-25T20:58:52.212790+00:00",
-      "detail": "Not monitored because no live app URL is configured",
+      "checked_at": null,
+      "detail": "Waiting for the next scheduled check",
+      "history": [],
+      "failure_count": 0,
+      "success_count": 0
+    },
+    {
+      "id": "render",
+      "name": "Render",
+      "description": "Render hosting platform status",
+      "status": "unknown",
+      "response_ms": null,
+      "checked_at": null,
+      "detail": "Waiting for the next scheduled check",
+      "history": [],
+      "failure_count": 0,
+      "success_count": 0
+    },
+    {
+      "id": "yapin",
+      "name": "Yapin",
+      "description": "Yapin platform",
+      "status": "unknown",
+      "response_ms": null,
+      "checked_at": null,
+      "detail": "Waiting for the next scheduled check",
       "history": [],
       "failure_count": 0,
       "success_count": 0
