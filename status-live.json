@@ -1,6 +1,447 @@
 {
-  "updated_at": null,
-  "overall": "unknown",
-  "services": [],
-  "incidents": []
+  "updated_at": "2026-12-25T20:55:09.086938+00:00",
+  "overall": "operational",
+  "services": [
+    {
+      "id": "website",
+      "name": "This website",
+      "description": "anthony-yojq.onrender.com",
+      "status": "operational",
+      "response_ms": 292,
+      "checked_at": "2026-12-25T20:55:09.378795+00:00",
+      "detail": "",
+      "history": [
+        1
+      ],
+      "failure_count": 0,
+      "success_count": 1
+    },
+    {
+      "id": "tabpad",
+      "name": "Tabpad app",
+      "description": "anthonydev-1.github.io/Notepad",
+      "status": "operational",
+      "response_ms": 163,
+      "checked_at": "2026-12-25T20:55:09.541842+00:00",
+      "detail": "",
+      "history": [
+        1
+      ],
+      "failure_count": 0,
+      "success_count": 1
+    },
+    {
+      "id": "github",
+      "name": "GitHub",
+      "description": "Code hosting and GitHub Status",
+      "status": "operational",
+      "response_ms": 842,
+      "checked_at": "2026-12-25T20:55:10.384321+00:00",
+      "detail": "",
+      "history": [
+        1
+      ],
+      "failure_count": 0,
+      "success_count": 1
+    },
+    {
+      "id": "yapin",
+      "name": "Yapin’",
+      "description": "www.yapin.gg/status",
+      "status": "operational",
+      "response_ms": 676,
+      "checked_at": "2026-12-25T20:55:11.060391+00:00",
+      "detail": "",
+      "history": [
+        1
+      ],
+      "failure_count": 0,
+      "success_count": 1
+    },
+    {
+      "id": "render",
+      "name": "Render",
+      "description": "Platform status and Render Status",
+      "status": "operational",
+      "response_ms": 761,
+      "checked_at": "2026-12-25T20:55:11.821058+00:00",
+      "detail": "",
+      "history": [
+        1
+      ],
+      "failure_count": 0,
+      "success_count": 1
+    }
+  ],
+  "incidents": [
+    {
+      "id": "github-m2td10j57zfm",
+      "date": "2026-12-22T16:30:56.522Z",
+      "title": "Missing Code Scanning/Quality runs on some PRs",
+      "status": "Resolved",
+      "body": "This incident has been resolved. Thank you for your patience and understanding as we addressed this issue. A detailed root cause analysis will be shared as soon as it is available.",
+      "source": "GitHub",
+      "url": "https://stspg.io/zcn5640kpqlf"
+    },
+    {
+      "id": "github-clgx3d626whl",
+      "date": "2026-12-18T20:30:00.000Z",
+      "title": "Incident with GitHub services",
+      "status": "Resolved",
+      "body": "On December 18, starting around 19:55 UTC, some users may have encountered errors when pushing commits or using Git Large File Storage (LFS). The errors followed a network infrastructure change we made to curb abusive traffic. Error rates fell as we rolled back the change, and the rollback was complete at approximately 20:13 UTC.",
+      "source": "GitHub",
+      "url": "https://stspg.io/jt93n27lr5hb"
+    },
+    {
+      "id": "github-0vblkkm11jp4",
+      "date": "2026-12-17T16:00:00.000Z",
+      "title": "Incident with GitHub Services",
+      "status": "Resolved",
+      "body": "On December 17, 2026, between 15:58 and 16:06 UTC, a transient database infrastructure failure caused elevated error rates on github.com. During this time, users may have seen failed API requests, Git LFS errors, and failures on github.com.\n\nThe affected databases have been restored to a healthy state, and all services have recovered.",
+      "source": "GitHub",
+      "url": "https://stspg.io/bnq8nqh1cvg9"
+    },
+    {
+      "id": "github-d3qyz0m9fr1n",
+      "date": "2026-12-16T21:05:45.256Z",
+      "title": "Disruption with some GitHub services due to Docker outage",
+      "status": "Resolved",
+      "body": "On December 16, 2026, from approximately 20:16 to 21:22 UTC, Docker operations on GitHub-hosted runners failed at an elevated rate. During this period, an average of 22% of Docker action steps failed to pull images from Docker Hub.<br /><br />An authentication issue affected image pulls from public Docker Hub repositories. Pulls from private repositories and workflows on self-hosted runners were unaffected.<br /><br />We resolved the authentication issue at 21:17 UTC, and image pull failure rates returned to normal by 21:22 UTC.<br /><br />To reduce the likelihood and impact of similar incidents, we are strengthening how GitHub-hosted runners authenticate with Docker Hub and improving how quickly we detect, escalate, and mitigate these failures.",
+      "source": "GitHub",
+      "url": "https://stspg.io/hg6l0hwynzn8"
+    },
+    {
+      "id": "github-3frb6d8ttxj6",
+      "date": "2026-12-13T19:13:26.121Z",
+      "title": "Incident with Webhooks",
+      "status": "Resolved",
+      "body": "On December 13, 2026, from 17:25 through 19:23 UTC, some requests to the webhooks REST API were slow or failed. About 0.54% of requests to the webhooks REST API failed during this period, with a peak one-minute failure rate of 1.65%. Webhook delivery itself was not affected. The requests were slowed by degraded read performance in one region of our cloud database provider. We mitigated the impact by moving reads to a healthy region. We are working to improve our regional failure detection and failover process to reduce time to mitigation.",
+      "source": "GitHub",
+      "url": "https://stspg.io/33nzwkgs8tkx"
+    },
+    {
+      "id": "github-t1q0vzcsl87y",
+      "date": "2026-12-10T18:01:50.840Z",
+      "title": "Incident with Copilot",
+      "status": "Resolved",
+      "body": "On December 10, 2026, beginning at 16:50 UTC, some GitHub Copilot users could not see or select models normally available in their editors, Copilot CLI, and Copilot apps. A problem loading the settings that determine model availability caused Copilot to show incomplete model lists. Between 16:50 and 18:04 UTC, the Copilot API error rate averaged 0.62% and peaked at 1.75%. Copilot editors and apps depend on successful Copilot API calls to get their model list and failure to do so will result in retrieving an incomplete model list. <br /><br />We redirected affected traffic and changed how Copilot retrieves these settings, restoring the settings service by 18:04 UTC. Some editors and apps continued showing saved, incomplete model lists for up to 30 minutes afterward at 18:34 UTC because the Copilot API cached incomplete model lists. Restarting the affected editor or app helped models reappear sooner. <br /><br />We are changing how Copilot apps and editors refresh available models so missing models reappear sooner after service is restored. We are also exploring ways to keep the last successfully loaded model list available for longer, reducing disruption when settings are temporarily unavailable. We continue to investigate the underlying cause and identify changes to prevent similar disruptions.",
+      "source": "GitHub",
+      "url": "https://stspg.io/1c77lncpsvrs"
+    },
+    {
+      "id": "github-07jlls0lbzmr",
+      "date": "2026-12-10T17:16:56.537Z",
+      "title": "Disruption with some GitHub services",
+      "status": "Resolved",
+      "body": "On December 10, 2026, between 17:04 and 17:17 UTC, some requests to GitHub.com and the GitHub API failed. During this time, nearly all attempts to submit pull request reviews and comments on GitHub.com failed, and about half of Git LFS API requests and OAuth token requests failed. 5.8% of pull request API requests, 4.3% of GitHub Actions API requests and 0.2% of Issues requests returned errors. Overall, 1.7% of requests to GitHub.com returned errors. Git operations were not affected.<br /><br />An update to tools on our database servers was redeployed several times in a short period. Because of a specific difference in how our database servers in one cloud region are configured, each redeploy of a tools package briefly slowed their operating system disks. On one database cluster in this region, each slowdown caused the proxy that manages its database connections to back up. At the same time, that proxy was handling many more new connections than usual. An internal service that provides Copilot settings had lost access to its cache and slowed down, so requests to GitHub.com that call it hit our request timeout, which restarts the worker process handling the request. As those processes came back, they reconnected to our databases, and a routine deployment rolling out at the same time added more connections. The proxy backed up three times within five minutes. It recovered the first two times but not the third. We mitigated the incident by failing over that database cluster at 17:17 UTC.<br /><br />We are fixing how tools are deployed to our database servers so that repeated deployments no longer slow their disks, and we are investigating why the Copilot settings service lost access to its cache. We are also reviewing how deployments and autoscaling add new database connections while our systems are recovering from an incident like this one.",
+      "source": "GitHub",
+      "url": "https://stspg.io/63dlnl09zxzw"
+    },
+    {
+      "id": "github-b88q5hs9vljn",
+      "date": "2026-12-10T16:00:00.000Z",
+      "title": "Incident with Multiple GitHub Services",
+      "status": "Resolved",
+      "body": "On December 10, 2026, between 15:47 and 15:51 UTC, users experienced errors across GitHub.com, the REST and GraphQL APIs, Git operations over HTTPS, GitHub Actions, GitHub Pages, and package registries. On average, 18% of API requests and 25% of web requests failed, peaking at 60% and 65% respectively at 15:48 UTC. About 0.16% of Actions workflow runs failed to start or complete.\n\nA brief network disruption in one of our regions overloaded the internal DNS service in several of our application clusters. Services in those clusters could not reach their dependencies until DNS recovered. Service recovered automatically by 15:51 UTC.\n\nWe have since increased the capacity of our internal DNS service in the affected region and enabled it to scale based on memory pressure. We are also reducing how much DNS traffic our applications generate during network disruptions and improving our alerting so we detect this failure faster.",
+      "source": "GitHub",
+      "url": "https://stspg.io/hq5y3z9g58bs"
+    },
+    {
+      "id": "github-53t083fsgv4t",
+      "date": "2026-12-07T19:29:21.279Z",
+      "title": "Disruption with GitHub Actions",
+      "status": "Resolved",
+      "body": "On December 7, 2026, from 19:11 to 19:59 UTC, GitHub Actions and GitHub Pages experienced degraded performance on github.com. Most new Actions workflow runs could not be queued until 19:33 UTC. Between 19:11 and 19:55 UTC, 13.82% of recorded workflow runs were delayed and 0.06% failed with infrastructure errors. GitHub Pages deployment volume fell by about 96% between 19:12 and 19:33 UTC, but existing sites remained available. <br /><br />A database routing component that Actions uses to create workflow runs stalled and left database transactions open. Each new workflow run writes to more than one database partition. As a result, a brief lock on one partition caused database connections across all partitions to fill up. Automatic retries kept those connections in use after the original problem cleared. We restored service by temporarily slowing the processing of incoming workflow events, then gradually increasing the rate as the backlog cleared. We’ve since shortened database transaction timeouts and changed how Actions handles failed writes to reduce load during similar disruptions.",
+      "source": "GitHub",
+      "url": "https://stspg.io/cnznxb68y8n8"
+    },
+    {
+      "id": "github-v78mpshn6902",
+      "date": "2026-12-04T01:00:28.085Z",
+      "title": "Incident with Actions",
+      "status": "Resolved",
+      "body": "On December 4, 2026, between 00:25 UTC and 01:37 UTC, GitHub Actions, Copilot agent sessions, and code search experienced degraded availability on github.com. In GitHub Actions, an average of 11.85% of workflow runs experienced start delays (peaking at 33.91%), 0.01% failed with infrastructure errors (peaking at 0.07%), some REST API job-detail requests timed out, and workflow logs appeared stale until about 02:40 UTC (resolved at 02:30 UTC). For Copilot agent sessions, live session updates frequently failed to load, with 9.25% of service requests failing on average (peaking at 15.58%) between 00:25 and 01:31 UTC. For code search, about 2.8% of searches failed between 00:25 and 01:30 UTC, mostly GraphQL API searches. <br /> <br />The disruption occurred after routing changes during network gateway maintenance triggered aggressive cache client reconnections across multiple services, exceeding a shared cross-region gateway's connection limit and causing timeouts. <br /> <br />We mitigated the incident by disabling recent cross-region cache routing changes and shifting affected traffic away from that gateway. We have since moved high-volume Actions cache traffic to a higher-capacity network path and are hardening cache retry limits, alerting, and failover playbooks across affected services to prevent recurrence.",
+      "source": "GitHub",
+      "url": "https://stspg.io/ty2lj8g7ps5q"
+    },
+    {
+      "id": "github-1hp0szvgfvx1",
+      "date": "2026-12-03T11:29:40.634Z",
+      "title": "Disruption with some GitHub services",
+      "status": "Resolved",
+      "body": "On December 3, 2026, from 11:13 to 11:56 UTC, an infrastructure issue caused elevated errors for the MAI Code 2 model in GitHub Copilot. About 32.4% of requests to the model failed during this period, with a peak of 59.0%. No other models were impacted and users could use alternate models or Fusion. We are improving how Copilot handles overload to reduce the impact of similar incidents.",
+      "source": "GitHub",
+      "url": "https://stspg.io/44r0zc0cdyxh"
+    },
+    {
+      "id": "github-fz3np48rbd0h",
+      "date": "2026-12-02T22:24:24.874Z",
+      "title": "Disruption with some GitHub services",
+      "status": "Resolved",
+      "body": "On December 2, 2026, from 22:17 to 23:06 UTC, GitHub experienced delays in notification delivery for approximately 49 minutes. The notifications delays were a downstream effect of the broader incident earlier that day, in which infrastructure saturation and aggressive retry behavior caused a backlog of background jobs. Please refer to the combined incident summary for details on the impact, mitigation, and prevention measures: https://www.githubstatus.com/incidents/121bhnw0ptrb",
+      "source": "GitHub",
+      "url": "https://stspg.io/y9p49lzj0f3f"
+    },
+    {
+      "id": "github-121bhnw0ptrb",
+      "date": "2026-12-02T16:26:01.677Z",
+      "title": "Incident with Webhooks and Actions",
+      "status": "Resolved",
+      "body": "On December 2, 2026, starting around 16:00 UTC, GitHub Actions workflows were delayed or did not start. Webhook delivery, notifications, search updates, code scanning results, and Projects automations were also delayed. Actions recovered by 19:42 UTC, and notification delivery recovered shortly after 23:00 UTC. Some push and pull request events expired before Actions could process them and could not be replayed. If an expected workflow never started, you’ll need to trigger it again.<br /><br />Connections to an internal service that helps manage database load failed. Automatic retries added load, and background jobs backed up. The incident was mitigated by limiting inbound connections to the service, scaling up underlying infrastructure, and slowing or pausing background jobs to help the system catch up. The contributing factor to this incident was a combination of under provisioned infrastructure and aggressive retries policies that combined saturated the system.<br />To prevent reoccurrence, we’re adopting more resilient retry mechanisms, improving monitoring to detect this pattern sooner, and improving self-healing capabilities in the platform.<br />",
+      "source": "GitHub",
+      "url": "https://stspg.io/1vhl5mtky7g3"
+    },
+    {
+      "id": "github-4vb3myg6142y",
+      "date": "2026-12-02T12:37:44.462Z",
+      "title": "Disruption with some GitHub services",
+      "status": "Resolved",
+      "body": "On December 2, 2026, between approximately 12:18 and 12:36 UTC, the Copilot service was degraded for the MAI Code 2 model because of an upstream provider failure. During this period, an average of 47% of MAI Code 2 requests failed, with a peak of about 67%. No other models were affected.\n\nThe issue resolved without intervention as the provider infrastructure recovered. We are working with the provider to identify the cause and to make the service more resilient to similar incidents.",
+      "source": "GitHub",
+      "url": "https://stspg.io/pf9wn8kj0jh1"
+    },
+    {
+      "id": "github-r2ffm5ty5sfc",
+      "date": "2026-12-01T21:27:08.743Z",
+      "title": "Increased latency for GitHub notifications",
+      "status": "Resolved",
+      "body": "On December 1, 2026, between 19:45 and 23:15 UTC, notifications on GitHub were delayed. At the peak, the median delivery delay was about 44 minutes. During the worst part of the incident, about 24% of notifications were delivered within 10 minutes. The delays happened because a database cluster that stores notification subscription data ran out of available connections after a configuration change to our database throttling system. We rolled back the configuration change and added worker capacity, and all delayed notifications were delivered by 23:15 UTC. We are reducing database contention in notification subscription processing and improving how we validate database throttling changes in order to detect this condition earlier.",
+      "source": "GitHub",
+      "url": "https://stspg.io/y5qt5d0rtsxh"
+    },
+    {
+      "id": "github-6j7gctcffjyj",
+      "date": "2026-12-01T18:47:18.003Z",
+      "title": "Intermittent Issues with Release Downloads",
+      "status": "Resolved",
+      "body": "On November 30, 2026, between 20:15 UTC and December 1, 2026 at 18:40 UTC, some downloads of release assets from github.com failed intermittently. Affected requests were redirected to a download link that had already expired, and the client received an error instead of the file. The issue appeared to affect unauthenticated downloads, including automated tools and CI workflows that fetch release assets. Because the failures were intermittent, some retries succeeded.<br /><br />We believe the failures are linked to a configuration change in our caching layer that extended how long cached responses could be reused. This change appears to have allowed some cached redirects to outlive the short-lived download links they contained. We reverted the change at 18:29 UTC on December 1, and error levels returned to normal by 18:40 UTC.<br /><br />To prevent a recurrence, we are working to make sure cached redirects cannot outlive the download links they contain, to add monitoring for expired download links, and to improve how customer reports of download failures reach our engineering teams.",
+      "source": "GitHub",
+      "url": "https://stspg.io/f3bpwqxlk6tb"
+    },
+    {
+      "id": "github-q0dkk20h8d4g",
+      "date": "2026-12-01T16:18:02.293Z",
+      "title": "Temporary degradation of Copilot Connectors (Preview)",
+      "status": "Resolved",
+      "body": "On December 1, 2026, between approximately 14:00 UTC and 16:50 UTC, some users intermittently experienced errors when accessing or using Copilot Connectors (public preview). A failure in GitHub’s request-routing infrastructure prevented some requests from reaching Copilot Connectors. Service recovered as the underlying infrastructure degradation was mitigated. We are working to improve our end-to-end monitoring to detect similar routing failures sooner.",
+      "source": "GitHub",
+      "url": "https://stspg.io/g5s9k33j80fq"
+    },
+    {
+      "id": "github-0fj57jwq889s",
+      "date": "2026-11-29T03:22:08.213Z",
+      "title": "Incident with Actions",
+      "status": "Resolved",
+      "body": "On November 29, 2026, between 03:01 UTC and 03:32 UTC, GitHub Actions was degraded. During this time, 5% of workflow runs failed to start within 5 minutes and 2% of workflow runs failed with an infrastructure error. <br /><br />A node within one of our Redis clusters responsible for orchestrating workflow runs became unresponsive, causing failures to in-flight workflow runs. Recovery began after failing over the node, which allowed workflow runs to resume around 3:32 UTC. We are working with our service provider to investigate what caused this node to become unresponsive and identify how to prevent this failure scenario from reoccurring.  <br /><br />We are working on long term improvements to move data required for in-flight workflow runs to more durable storage to improve our resiliency and speed to failover when a cache node becomes unavailable.",
+      "source": "GitHub",
+      "url": "https://stspg.io/16fzv2z31r0q"
+    },
+    {
+      "id": "github-m0wvf9pt3l0l",
+      "date": "2026-11-25T23:06:54.830Z",
+      "title": "LFS degradation for some customers",
+      "status": "Resolved",
+      "body": "On November 25, 2026, between 21:30 UTC and 00:28 UTC, Git Large File Storage (LFS) operations on github.com were degraded. During this time, an average of 2% of Git LFS requests failed, peaking at 4%. Many more requests initially failed but succeeded when Git LFS clients automatically retried them, which caused slower uploads and downloads for affected users. Other Git operations were not affected. This was due to a large volume of automated, unauthenticated traffic that overwhelmed the Git LFS servers in one of our regions, leaving them unable to respond to requests in time.<br /><br />We mitigated the incident by moving most Git LFS traffic from the affected region to other regions with more capacity. Error rates returned to normal by 00:28 UTC.<br /><br />We are working to limit the impact of high-volume unauthenticated traffic on Git LFS, and to add capacity in the affected region, to prevent similar disruptions in the future.",
+      "source": "GitHub",
+      "url": "https://stspg.io/ywpzwl4yl621"
+    },
+    {
+      "id": "github-qn8mfv6q5hlx",
+      "date": "2026-11-25T15:55:19.609Z",
+      "title": "Investigating degraded experiences across GitHub products",
+      "status": "Resolved",
+      "body": "On November 25, 2026, between 15:43 and 16:36 UTC, several GitHub services were degraded. Customers encountered errors or delays using Git operations over SSH, Issues, Pull Requests, Actions, Webhooks, and the GitHub API. Between 15:43 and 16:21 UTC, server errors averaged 3.92% of web application requests, peaking at 17.3%. API errors averaged 2.09% and peaked at 4.4% during that same interval.<br /><br />A brief database write stall caused requests to accumulate and overwhelmed a database connection proxy. The proxy remained saturated after the database resumed processing, causing requests to fail or time out.<br /><br />We paused background work to reduce load, then initiated a failover to another database primary at 16:19 UTC. This cleared the connection backlog, and services recovered progressively through 16:36 UTC.<br /><br />We have shortened database connection-wait timeouts and reduced connection retry limits to help prevent similar backlogs. We are also strengthening background-write throttling and improving incident response procedures to identify and mitigate similar issues more quickly.",
+      "source": "GitHub",
+      "url": "https://stspg.io/5qj9j0p5g4cr"
+    },
+    {
+      "id": "render-9xjsgy4dns93",
+      "date": "2026-12-19T10:30:00.000Z",
+      "title": "Issues affecting service availability in Oregon",
+      "status": "Resolved",
+      "body": "On December 19, between 10:16 and 10:22 UTC, a subset of services in the Oregon region were unavailable to public traffic. Service was restored at 10:22 UTC.",
+      "source": "Render",
+      "url": "https://stspg.io/6g8tqzry44js"
+    },
+    {
+      "id": "render-lylmjyylqr15",
+      "date": "2026-12-18T17:31:56.745Z",
+      "title": "Free services not spinning up and delayed deploys for new free services",
+      "status": "Resolved",
+      "body": "This incident has been resolved.",
+      "source": "Render",
+      "url": "https://stspg.io/74bkrv53bphc"
+    },
+    {
+      "id": "render-hdcv6vm9zw11",
+      "date": "2026-11-11T13:17:28.221Z",
+      "title": "API Performance Issues",
+      "status": "Resolved",
+      "body": "This incident has been resolved.",
+      "source": "Render",
+      "url": "https://stspg.io/pqn6dk6w8xbj"
+    },
+    {
+      "id": "render-0wyp8l2z055n",
+      "date": "2026-11-05T20:12:20.000Z",
+      "title": "Issues affecting connections to a subset of Postgres Databases",
+      "status": "Resolved",
+      "body": "This incident has been resolved.",
+      "source": "Render",
+      "url": "https://stspg.io/nqfmqybn05d5"
+    },
+    {
+      "id": "render-sf6d2w4mpc83",
+      "date": "2026-10-24T07:11:30.704Z",
+      "title": "Platform emails not being sent",
+      "status": "Resolved",
+      "body": "This incident has been resolved.",
+      "source": "Render",
+      "url": "https://stspg.io/rv8myh3m7ggl"
+    },
+    {
+      "id": "render-2stsw5l7hpnl",
+      "date": "2026-10-23T16:05:50.000Z",
+      "title": "Degraded network performance",
+      "status": "Resolved",
+      "body": "This incident has been resolved.",
+      "source": "Render",
+      "url": "https://stspg.io/l28bk0x4h90n"
+    },
+    {
+      "id": "render-rs7myd5vg4hz",
+      "date": "2026-10-20T20:48:19.601Z",
+      "title": "Deploying from GitLab may intermittently fail",
+      "status": "Resolved",
+      "body": "This incident has been resolved.",
+      "source": "Render",
+      "url": "https://stspg.io/rn6yvrnzgxqb"
+    },
+    {
+      "id": "render-fb4qk5lzk1tt",
+      "date": "2026-10-15T20:58:53.080Z",
+      "title": "Dashboard not updating in real time; Some Workflows SDK requests timing out",
+      "status": "Resolved",
+      "body": "This incident has been resolved.",
+      "source": "Render",
+      "url": "https://stspg.io/dz826rv93v57"
+    },
+    {
+      "id": "render-8tsd93r1wbmz",
+      "date": "2026-10-14T19:32:45.496Z",
+      "title": "Builds, deploys, and queued deploys are not starting in all regions",
+      "status": "Postmortem",
+      "body": "### Summary\n\nOn October 14, 2026, between 12:12 and 15:08 PDT \\(19:12 - 22:08 UTC\\), builds and deploys across all regions failed to start, stalled, or were significantly delayed during two periods of impact totaling about 2 hours and 20 minutes. The cause was a database schema migration run as part of a planned version upgrade of our internal job scheduler that coordinates builds, deploys, and other critical platform operations. The migration led to high load and a longer-than-expected recovery time of this system’s database.\n\nWe will change how we perform upgrades and modifications of this system in a highly available fashion in the future so that a similar change cannot cause an outage again.\n\n### Impact\n\nThere were two periods of impact. During this time, live user services were not affected, but builds and deploys across all regions failed to start, failed to finish, or were significantly delayed.\n\n**Period 1: 12:12 - 12:40 PDT \\(19:12 - 19:40 UTC\\), about 28 minutes**\n\n* New builds and deploys did not start. Deploys in progress stalled.\n* Some requests to create a deploy through the Dashboard, API, and CLI returned errors \\(HTTP 500\\).\n\n**Partial recovery: 12:40 - 13:18 PDT \\(19:40 - 20:18 UTC\\)**\n\n* Builds and deploys ran, but deploys took about 20 seconds to start instead of a few hundred milliseconds.\n\n**Period 2: 13:18 - 15:08 PDT \\(20:18 - 22:08 UTC\\), about 1 hour 50 minutes**\n\n* Builds and deploys were delayed, stalled in progress \\(including in pre-deploy\\), or failed. From 13:51 PDT, almost no new builds were able to start.\n* Some queued deploys did not start after recovery, and cancelling them through the API had no effect. Users needed to retry these deploys.\n\n### Root Cause\n\nRender uses an internal job scheduler system to coordinate builds, deploys, and other critical platform operations. We were rolling out improvements to how it distributes work, and began a planned version upgrade of this system in production after a successful practice run in a test environment.\n\nThe upgrade included a database schema migration that locked a large table and drove database CPU utilization to 100%. This database stores both the system’s core job state and secondary data used for search and reporting. The system could not read or write job state reliably, so builds and deploys stopped or slowed.\n\nEngineers were alerted to the issue quickly and reverted the upgrade. However, three factors extended the impact:\n\n* A pre-upgrade step to create a database clone for rollback could not be completed due to an error from the underlying cloud provider, so a fast rollback was not available.\n* The migration continued to run on the database after the client performing the upgrade was stopped and the upgrade reverted. It was found and terminated at 13:49 PDT, about 1.5 hours after it started.\n* An attempt to add capacity to the database failed due to an error from the underlying cloud provider.\n\n### Timeline\n\nAll times are PDT on 2026-10-14 \\(UTC-7\\).\n\n* **12:13** - The upgrade is started, including the database schema migration. Database load rises and builds and deploys stop starting.\n* **12:24** - Impact to builds and deploys identified. Incident escalated.\n* **12:33** - Status page incident opened.\n* **12:34** - Engineers revert the upgrade and stop the client performing the schema migration.\n* **12:37** - Job scheduler system recovers. Builds and deploys resume, with slower deploy start times. End of Period 1.\n* **13:17** - Engineers restart one unhealthy instance of the system to rebalance load. Database connections and errors increase across the system. Start of Period 2.\n* **13:37** - Free-tier deploys paused to reduce load.\n* **13:49** - Engineers find the schema migration still running on the database and terminate it.\n* **14:16** - Database restarted. An attempt to add database capacity fails because of an error from the underlying cloud provider.\n* **14:27** - Remaining components of the system restarted.\n* **14:30** - Builds and deploys start to recover, with slower than usual build and deploy times as the backlog is processed.\n* **15:08** - Deploy start times return to normal and database load returns to pre-incident levels. End of Period 2.\n* **15:11** - Free-tier deploys and spin-ups gradually re-enabled.\n* **15:18** - Incident resolved.\n\n### Mitigations\n\n**Completed during the incident**\n\n* Reverted the job scheduler component upgrade and configuration change \\(12:34 PDT\\).\n* Paused free-tier deploys and spin-ups to reduce load, then re-enabled them gradually after recovery.\n* Terminated the schema migration that was still running on the database \\(13:49 PDT\\).\n* Restarted the database and the job scheduler system to restore normal operation.\n* Paused the upgrade in production until the upgrade process is changed.\n\n**Ongoing \\(started during the incident\\)**\n\n* This database is being upgraded to support cross-zone High Availability.\n\n**Planned**\n\n* Implement a new upgrade and deployment practice for this component: we will implement blue-green deploys to avoid upgrading this system under load in the future.\n* Adjust the underlying storage mechanisms for the job scheduler to be better suited to this workload type, after we have implemented blue-green deploys.",
+      "source": "Render",
+      "url": "https://stspg.io/qb9l5v44x73f"
+    },
+    {
+      "id": "render-5skq8x4rjfvt",
+      "date": "2026-10-03T19:35:03.758Z",
+      "title": "Degraded Dashboard Performance; Degraded builds & deploys in Oregon",
+      "status": "Resolved",
+      "body": "This incident has been resolved.",
+      "source": "Render",
+      "url": "https://stspg.io/mkg4n62h7r7m"
+    },
+    {
+      "id": "render-km2970vv6n18",
+      "date": "2026-09-27T01:24:38.921Z",
+      "title": "Observing service instability from our upstream provider AWS in Oregon region",
+      "status": "Resolved",
+      "body": "This incident has been resolved.",
+      "source": "Render",
+      "url": "https://stspg.io/x9pgqhzgjhh0"
+    },
+    {
+      "id": "render-rr6qw0xqfv9f",
+      "date": "2026-09-25T18:26:23.972Z",
+      "title": "Build and deploy failures in Oregon",
+      "status": "Resolved",
+      "body": "Builds and deploys failed for a subset of services in Oregon. Services using a prebuilt Docker image and static sites were unaffected.",
+      "source": "Render",
+      "url": "https://stspg.io/jx9h14l75d1n"
+    },
+    {
+      "id": "render-1r0rtfhgvhrd",
+      "date": "2026-09-23T23:30:00.000Z",
+      "title": "Key Value service restarts",
+      "status": "Resolved",
+      "body": "Around 23:31 UTC on 2026-09-23, Key Value services created prior to 2024-03-05 were inadvertently restarted due to a configuration change on our end. No further restarts are planned or expected as a result of that change.",
+      "source": "Render",
+      "url": "https://stspg.io/q1m5jbjqqdhx"
+    },
+    {
+      "id": "render-ydz6tkv7ylxx",
+      "date": "2026-09-09T21:26:23.716Z",
+      "title": "Elevated Build and Deploy Times in the Oregon Region",
+      "status": "Resolved",
+      "body": "This incident has been resolved.",
+      "source": "Render",
+      "url": "https://stspg.io/8tcpb8hhmt76"
+    },
+    {
+      "id": "render-7mr9w9x464zb",
+      "date": "2026-09-02T17:19:55.672Z",
+      "title": "Degraded builds/deploys",
+      "status": "Resolved",
+      "body": "This incident has been resolved.",
+      "source": "Render",
+      "url": "https://stspg.io/0c54wfv6z90q"
+    },
+    {
+      "id": "render-bnyh22xwzsp9",
+      "date": "2026-08-31T19:30:00.000Z",
+      "title": "Some Web services in Oregon unavailable",
+      "status": "Resolved",
+      "body": "Some web services in Oregon were unavailable between 19:20 and 19:30 UTC.",
+      "source": "Render",
+      "url": "https://stspg.io/gy1v2vm9j8bn"
+    },
+    {
+      "id": "render-tnqygynnn3jt",
+      "date": "2026-08-31T15:47:53.367Z",
+      "title": "Service instability in Singapore",
+      "status": "Resolved",
+      "body": "This incident has been resolved.",
+      "source": "Render",
+      "url": "https://stspg.io/mk0p4x9j70kr"
+    },
+    {
+      "id": "render-fjlpr1yfdv63",
+      "date": "2026-08-20T15:47:08.881Z",
+      "title": "Deployment Issues",
+      "status": "Resolved",
+      "body": "This incident has been resolved.",
+      "source": "Render",
+      "url": "https://stspg.io/w9f651b8gvj3"
+    },
+    {
+      "id": "render-xf3skv8xqj3k",
+      "date": "2026-07-27T14:43:48.146Z",
+      "title": "Degraded dashboard performance",
+      "status": "Resolved",
+      "body": "We've continued to observe no further issues and deploy failure reasons have been re-enabled.",
+      "source": "Render",
+      "url": "https://stspg.io/nmyp2rfkdxx3"
+    },
+    {
+      "id": "render-l91ynhtm6b64",
+      "date": "2026-07-24T11:16:32.567Z",
+      "title": "Service Disruption in Oregon",
+      "status": "Resolved",
+      "body": "This incident has now been resolved.",
+      "source": "Render",
+      "url": "https://stspg.io/1blzkyxzlz0k"
+    },
+    {
+      "id": "local-0",
+      "date": "2026-11-16",
+      "title": "Updates were slow",
+      "status": "Resolved",
+      "body": "Posts took a few minutes to appear. It's fixed now.",
+      "source": "Local update",
+      "url": ""
+    }
+  ]
 }
