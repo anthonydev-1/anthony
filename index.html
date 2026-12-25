@@ -588,18 +588,16 @@ var G=function(i){return document.getElementById(i)};
 function el(tag,cls,text){var x=document.createElement(tag);if(cls)x.className=cls;if(text!==undefined)x.textContent=text;return x}
 function fmtDate(d){try{return new Date(d+'T00:00:00').toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'})}catch(e){return d}}
 var ST=[
- {id:'website',n:'This website',d:'anthony-yojq.onrender.com'},
- {id:'tabpad',n:'Tabpad app',d:'anthonydev-1.github.io/Notepad'},
- {id:'github',n:'GitHub',d:'Code hosting and GitHub Status'},
- {id:'yapin',n:'Yapin’',d:'www.yapin.gg/status'},
- {id:'render',n:'Render',d:'Platform status and Render Status'}
+ {id:'tally',n:'Tally Calculator',d:'anthonydev-1.github.io/Tallycalculator'},
+ {id:'tasktrack',n:'TaskTrack',d:'Project repository · no live deployment configured',tracked:false},
+ {id:'tabpad',n:'Tabpad',d:'anthonydev-1.github.io/Notepad'}
 ];
-var GR=[['Website',[0]],['Apps',[1]],['Services',[2,3,4]]],SLOTS=30,stBusy=false,stUI=null,incidents=[];
+var GR=[['My apps',[0,1,2]]],SLOTS=30,stBusy=false,stUI=null,incidents=[];
 var STATUS_DATA_URL='https://raw.githubusercontent.com/anthonydev-1/anthony/status-data/status-live.json';
 function drawBars(box,arr){box.textContent='';for(var i=0;i<SLOTS;i++){var v=arr[arr.length-SLOTS+i],b=document.createElement('i');if(v!==undefined){b.className=v===1?'ok':v===2?'warn':'bad';b.title=v===1?'Operational':v===2?'Issue':'Unavailable'}box.appendChild(b)}}
 function buildStatus(){var root=G('stGroups');root.textContent='';stUI=[];
  GR.forEach(function(g){var grp=el('div','stgrp'),box=el('div','stbox');grp.appendChild(el('h3','',g[0]));
-  g[1].forEach(function(i){var c=ST[i],item=el('div','stitem'),top=el('div','sttop'),nm=el('div','nm',c.n),pill=el('span','pill','Waiting for first check'),ms=el('span','ms'),bars=el('div','bars'),note=el('div','barnote');
+  g[1].forEach(function(i){var c=ST[i],item=el('div','stitem'),top=el('div','sttop'),nm=el('div','nm',c.n),pill=el('span','pill',c.tracked===false?'Not monitored':'Waiting for first check'),ms=el('span','ms'),bars=el('div','bars'),note=el('div','barnote');
    nm.appendChild(el('small','',c.d));top.appendChild(nm);top.appendChild(ms);top.appendChild(pill);
    note.appendChild(el('span','','Recent server checks'));note.appendChild(el('span','','Latest'));
    item.appendChild(top);item.appendChild(bars);item.appendChild(note);box.appendChild(item);
@@ -617,8 +615,8 @@ function runChecks(){if(stBusy)return;stBusy=true;if(!stUI)buildStatus();G('stTi
   var services=Array.isArray(data.services)?data.services:[];
   services.forEach(function(item){var i=ST.findIndex(function(x){return x.id===item.id});if(i<0||!stUI[i])return;
    var u=stUI[i],state=item.status||'unknown',v=state==='operational'?1:state==='degraded'?2:0;
-   u.pill.textContent=state==='operational'?'Operational':state==='degraded'?'Degraded':state==='outage'?'Down':'Unknown';
-   u.pill.className='pill '+(v===1?'ok':v===2?'warn':'bad');
+   u.pill.textContent=state==='not_monitored'?'Not monitored':state==='operational'?'Operational':state==='degraded'?'Degraded':state==='outage'?'Down':'Unknown';
+   u.pill.className='pill '+(state==='not_monitored'?'':(v===1?'ok':v===2?'warn':'bad'));
    u.ms.textContent=typeof item.response_ms==='number'?item.response_ms+' ms':'';
    drawBars(u.bars,item.history||[]);
    if(item.detail)u.pill.title=item.detail;
@@ -627,7 +625,7 @@ function runChecks(){if(stBusy)return;stBusy=true;if(!stUI)buildStatus();G('stTi
   renderIncidents();
   var overall=data.overall||'unknown',state=overall==='operational'?'ok':overall==='degraded'?'warn':overall==='outage'?'bad':'';
   G('stHero').dataset.s=state;setDot(G('stDot'),state);
-  G('stText').textContent=overall==='operational'?'All systems operational':overall==='degraded'?'Some systems have issues':overall==='outage'?'Some systems are down':'Status unavailable';
+  G('stText').textContent=overall==='operational'?'All monitored apps operational':overall==='degraded'?'Some apps have issues':overall==='outage'?'One or more apps are down':'Waiting for app checks';
   G('stTime').textContent='Last server check '+(data.updated_at?new Date(data.updated_at).toLocaleString(): 'time unavailable')+' · checks run every 5 minutes';
  }).catch(function(){
   G('stHero').dataset.s='';setDot(G('stDot'),'');
