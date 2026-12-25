@@ -497,7 +497,7 @@ button.btn{background:none;cursor:pointer;font:inherit;font-size:15px}
  <div id="stGroups"></div>
  <h2>Incidents</h2>
  <div class="inc" id="stInc"><p class="none">No incidents reported.</p></div>
- <p class="note" style="margin-top:22px;max-width:640px">Checks run in your browser every 30 seconds while this page is open. The bars show recent checks from this device. An ad blocker, VPN or your own connection can make something look down when it is not.</p>
+ <p class="note" style="margin-top:22px;max-width:640px">Checks run automatically on GitHub Actions every five minutes. Everyone sees the same server-side results and recent check history; your browser only loads the published status snapshot.</p>
 </section>
 
 
@@ -523,7 +523,7 @@ button.btn{background:none;cursor:pointer;font:inherit;font-size:15px}
  <p>Nothing. This site has no accounts, forms, cookies, analytics or tracking scripts, and I do not receive any information about you when you visit.</p>
  <h3>Fonts</h3>
  <p>The site loads its fonts from Google Fonts. When you open the page, your browser requests those fonts from Google, which can see technical details such as your IP address. See Google’s privacy policy for how it handles that.</p>
- <p>The Status page checks that GitHub and Yapin’ are online by contacting them from your browser, so those services can see your IP address when you open it. Nothing is sent to me.</p>
+ <p>The Status page displays shared monitoring results collected by an automated GitHub Actions workflow. Your browser loads one public status snapshot; it does not directly probe the monitored services.</p>
  <h3>My projects</h3>
  <ul>
   <li><strong>Tabpad</strong> keeps your notes, tabs and settings in your browser’s local storage on your own device. They are not sent to me or to any server. Clearing your browser data deletes them.</li>
@@ -588,65 +588,54 @@ var G=function(i){return document.getElementById(i)};
 function el(tag,cls,text){var x=document.createElement(tag);if(cls)x.className=cls;if(text!==undefined)x.textContent=text;return x}
 function fmtDate(d){try{return new Date(d+'T00:00:00').toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'})}catch(e){return d}}
 var ST=[
- {n:'This website',d:'The page you are looking at',f:function(){return Promise.resolve()}},
- {n:'Tabpad app',d:'anthonydev-1.github.io/Notepad',f:function(g){return fetch('https://anthonydev-1.github.io/Notepad/',{mode:'no-cors',cache:'no-store',signal:g}).then(function(){})}},
- {n:'GitHub',d:'Code hosting',f:function(g){return fetch('https://www.githubstatus.com/api/v2/status.json',{cache:'no-store',signal:g}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){if(j.status&&j.status.indicator!=='none')return j.status.description})}},
- {n:'Yapin\u2019',d:'Status page · www.yapin.gg/status',f:function(g){return fetch('https://www.yapin.gg/status',{mode:'no-cors',cache:'no-store',signal:g}).then(function(){})}},
- {n:'Render',d:'Platform status · status.render.com',f:function(g){return fetch('https://status.render.com/api/v2/status.json',{cache:'no-store',signal:g}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){if(j.status&&j.status.indicator!=='none')return j.status.description})}}
+ {id:'website',n:'This website',d:'anthony-yojq.onrender.com'},
+ {id:'tabpad',n:'Tabpad app',d:'anthonydev-1.github.io/Notepad'},
+ {id:'github',n:'GitHub',d:'Code hosting and GitHub Status'},
+ {id:'yapin',n:'Yapin’',d:'www.yapin.gg/status'},
+ {id:'render',n:'Render',d:'Platform status and Render Status'}
 ];
-var GR=[['Website',[0]],['Apps',[1]],['Services',[2,3,4]]],SK='portfolio.status',SLOTS=30,stBusy=false,stUI=null,stHist={};
-try{stHist=JSON.parse(localStorage.getItem(SK)||'{}')}catch(e){stHist={}}
-function drawBars(box,arr){box.textContent='';for(var i=0;i<SLOTS;i++){var v=arr[arr.length-SLOTS+i],b=document.createElement('i');if(v!==undefined){b.className=v===1?'ok':v===2?'warn':'bad';b.title=v===1?'Operational':v===2?'Issue':'Unreachable'}box.appendChild(b)}}
+var GR=[['Website',[0]],['Apps',[1]],['Services',[2,3,4]]],SLOTS=30,stBusy=false,stUI=null,incidents=[];
+var STATUS_DATA_URL='https://raw.githubusercontent.com/anthonydev-1/anthony/status-data/status-live.json';
+function drawBars(box,arr){box.textContent='';for(var i=0;i<SLOTS;i++){var v=arr[arr.length-SLOTS+i],b=document.createElement('i');if(v!==undefined){b.className=v===1?'ok':v===2?'warn':'bad';b.title=v===1?'Operational':v===2?'Issue':'Unavailable'}box.appendChild(b)}}
 function buildStatus(){var root=G('stGroups');root.textContent='';stUI=[];
  GR.forEach(function(g){var grp=el('div','stgrp'),box=el('div','stbox');grp.appendChild(el('h3','',g[0]));
-  g[1].forEach(function(i){var c=ST[i],item=el('div','stitem'),top=el('div','sttop'),nm=el('div','nm',c.n),pill=el('span','pill','Checking\u2026'),ms=el('span','ms'),bars=el('div','bars'),note=el('div','barnote');
+  g[1].forEach(function(i){var c=ST[i],item=el('div','stitem'),top=el('div','sttop'),nm=el('div','nm',c.n),pill=el('span','pill','Waiting for first check'),ms=el('span','ms'),bars=el('div','bars'),note=el('div','barnote');
    nm.appendChild(el('small','',c.d));top.appendChild(nm);top.appendChild(ms);top.appendChild(pill);
-   note.appendChild(el('span','','Recent checks on this device'));note.appendChild(el('span','','Now'));
+   note.appendChild(el('span','','Recent server checks'));note.appendChild(el('span','','Latest'));
    item.appendChild(top);item.appendChild(bars);item.appendChild(note);box.appendChild(item);
-   drawBars(bars,stHist[c.n]||[]);stUI[i]={pill:pill,ms:ms,bars:bars}});
+   stUI[i]={pill:pill,ms:ms,bars:bars}});
   grp.appendChild(box);root.appendChild(grp)})}
-function runChecks(){if(stBusy)return;stBusy=true;if(!stUI)buildStatus();
- var done=0,bad=0,warn=0;G('stTime').textContent='Running checks\u2026';
- ST.forEach(function(c,i){var u=stUI[i],ac=new AbortController(),t0=performance.now(),to=setTimeout(function(){ac.abort()},8000);
-  function rec(v,label,ms){var h=stHist[c.n]||(stHist[c.n]=[]);h.push(v);if(h.length>SLOTS)h.shift();
-   u.pill.textContent=label;u.pill.className='pill '+(v===1?'ok':v===2?'warn':'bad');u.ms.textContent=ms?ms+' ms':'';drawBars(u.bars,h);
-   clearTimeout(to);if(++done===ST.length){stBusy=false;
-    try{localStorage.setItem(SK,JSON.stringify(stHist))}catch(e){}
-    var st=bad?'bad':warn?'warn':'ok';G('stHero').dataset.s=st;setDot(G('stDot'),st);
-    G('stText').textContent=bad?(bad===ST.length?'Major outage':'Some systems are down'):warn?'Some systems have issues':'All systems operational';
-    G('stTime').textContent='Last checked '+new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit',second:'2-digit'})+' \u00b7 rechecks every 30 seconds'}}
-  Promise.resolve().then(function(){return c.f(ac.signal)}).then(function(m){var ms=Math.round(performance.now()-t0);
-   if(typeof m==='string'){warn++;rec(2,m,ms)}else rec(1,'Operational',i?ms:0)
-  }).catch(function(){bad++;rec(0,'Unreachable',0)})})}
 function setDot(d,c){d.className='dot '+c}
-var incidents=[],incidentSources={github:false,render:false,yapin:false};
 function renderIncidents(){var box=G('stInc'),act=G('stActive');if(!box||!act)return;box.textContent='';act.textContent='';
- var list=incidents.slice().sort(function(a,b){return a.date<b.date?1:a.date>b.date?-1:0});
- if(!list.length){box.appendChild(el('p','none','No incidents currently listed by GitHub or Render.'));var hint=el('p','note','Yapin incident updates are not connected yet. Its public incident-feed URL or API is needed to load those automatically.');box.appendChild(hint);return}
+ var list=incidents.slice().sort(function(a,b){return String(a.date||'')<String(b.date||'')?1:String(a.date||'')>String(b.date||'')?-1:0});
+ if(!list.length){box.appendChild(el('p','none','No incidents reported by the monitored services.'));return}
  var open=list.filter(function(x){return x.status!=='Resolved'&&x.status!=='Postmortem'&&x.status!=='Completed'});
  if(open.length){var a=el('div','stactive');a.appendChild(el('strong','','Active incident: '+open[0].source+' · '+open[0].title));a.appendChild(el('div','',open[0].status+(open[0].body?' · '+open[0].body:'')));act.appendChild(a)}
- list.forEach(function(x){var i=el('div','i');i.appendChild(el('strong','',x.source+' · '+x.title));var meta=el('small','',fmtDate(x.date)+' · '+x.status);i.appendChild(meta);if(x.body)i.appendChild(el('p','',x.body));if(x.url){var a=el('a','','View incident');a.href=x.url;a.target='_blank';a.rel='noopener';i.appendChild(a)}box.appendChild(i)})}
-function statusPageIncidents(source,url){return fetch(url,{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('Status feed unavailable');return r.json()}).then(function(d){
- var rows=Array.isArray(d.incidents)?d.incidents:[];
- return rows.map(function(x){var updates=Array.isArray(x.incident_updates)?x.incident_updates:[],last=updates.slice().sort(function(a,b){return String(a.created_at||'')<String(b.created_at||'')?1:-1})[0]||{};
- var raw=x.status||last.status||'Investigating',status=raw.charAt(0).toUpperCase()+raw.slice(1);
- return{id:source+'-'+x.id,date:x.created_at||last.created_at||'',title:x.name||'Incident',status:status,body:last.body||'',source:source,url:x.shortlink||('https://'+(source==='GitHub'?'www.githubstatus.com':'status.render.com')+'/incidents/'+x.id)}
- })})}
-function loadIncidents(){
- var jobs=[
-  statusPageIncidents('GitHub','https://www.githubstatus.com/api/v2/incidents.json'),
-  statusPageIncidents('Render','https://status.render.com/api/v2/incidents.json')
- ];
- Promise.all([Promise.allSettled(jobs),fetch('status.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).catch(function(){return null})]).then(function(results){
-  var live=[],localData=results[1];
-  results[0].forEach(function(r){if(r.status==='fulfilled')live=live.concat(r.value)});
-  var local=localData&&Array.isArray(localData.incidents)?localData.incidents.map(function(x,i){return{id:x.id||('local-'+i),date:x.date||'',title:x.title||'Incident',status:x.status||'Resolved',body:x.body||'',source:x.source||'Local update',url:x.url||''}}):[];
-  incidents=live.concat(local);renderIncidents();
- });
-}
+ list.forEach(function(x){var i=el('div','i');i.appendChild(el('strong','',x.source+' · '+x.title));var meta=el('small','',x.date?fmtDate(String(x.date).slice(0,10))+' · '+x.status:x.status);i.appendChild(meta);if(x.body)i.appendChild(el('p','',x.body));if(x.url){var a=el('a','','View incident');a.href=x.url;a.target='_blank';a.rel='noopener';i.appendChild(a)}box.appendChild(i)})}
+function runChecks(){if(stBusy)return;stBusy=true;if(!stUI)buildStatus();G('stTime').textContent='Loading the latest server check…';
+ fetch(STATUS_DATA_URL+'?t='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('Status snapshot unavailable');return r.json()}).then(function(data){
+  var services=Array.isArray(data.services)?data.services:[];
+  services.forEach(function(item){var i=ST.findIndex(function(x){return x.id===item.id});if(i<0||!stUI[i])return;
+   var u=stUI[i],state=item.status||'unknown',v=state==='operational'?1:state==='degraded'?2:0;
+   u.pill.textContent=state==='operational'?'Operational':state==='degraded'?'Degraded':state==='outage'?'Down':'Unknown';
+   u.pill.className='pill '+(v===1?'ok':v===2?'warn':'bad');
+   u.ms.textContent=typeof item.response_ms==='number'?item.response_ms+' ms':'';
+   drawBars(u.bars,item.history||[]);
+   if(item.detail)u.pill.title=item.detail;
+  });
+  incidents=Array.isArray(data.incidents)?data.incidents:[];
+  renderIncidents();
+  var overall=data.overall||'unknown',state=overall==='operational'?'ok':overall==='degraded'?'warn':overall==='outage'?'bad':'';
+  G('stHero').dataset.s=state;setDot(G('stDot'),state);
+  G('stText').textContent=overall==='operational'?'All systems operational':overall==='degraded'?'Some systems have issues':overall==='outage'?'Some systems are down':'Status unavailable';
+  G('stTime').textContent='Last server check '+(data.updated_at?new Date(data.updated_at).toLocaleString(): 'time unavailable')+' · checks run every 5 minutes';
+ }).catch(function(){
+  G('stHero').dataset.s='';setDot(G('stDot'),'');
+  G('stText').textContent='Unable to load status data';
+  G('stTime').textContent='The shared status snapshot could not be reached. Try again shortly.';
+ }).finally(function(){stBusy=false})}
 G('stRefresh').addEventListener('click',runChecks);
-setInterval(function(){if(location.hash==='#status')runChecks()},30000);
-loadIncidents();
+setInterval(function(){if(location.hash==='#status')runChecks()},60000);
 function closeM(){var m=document.getElementById('menu'),b=document.getElementById('menuBtn');m.classList.remove('open');b.setAttribute('aria-expanded','false');b.setAttribute('aria-label','Open menu')}
 document.getElementById('menuBtn').addEventListener('click',function(e){e.stopPropagation();var m=document.getElementById('menu'),o=m.classList.toggle('open');this.setAttribute('aria-expanded',o);this.setAttribute('aria-label',o?'Close menu':'Open menu')});
 document.getElementById('menu').addEventListener('click',function(e){if(e.target.closest('a'))closeM()});
