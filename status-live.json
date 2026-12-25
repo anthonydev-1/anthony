@@ -1,33 +1,94 @@
 {
-  "updated_at": "2026-12-25T20:59:30.135Z",
-  "overall": "unknown",
+  "updated_at": "2026-12-25T20:59:37.877644+00:00",
+  "overall": "operational",
   "services": [
     {
       "id": "website",
       "name": "Anthony website",
       "description": "Hosted on Render",
-      "status": "unknown",
-      "response_ms": null,
-      "checked_at": null,
-      "detail": "Waiting for the next scheduled check",
-      "history": [],
+      "status": "operational",
+      "response_ms": 322,
+      "checked_at": "2026-12-25T20:59:38.199492+00:00",
+      "detail": "",
+      "history": [
+        1
+      ],
       "failure_count": 0,
-      "success_count": 0
+      "success_count": 1
     },
     {
       "id": "tally",
       "name": "Tally Calculator",
       "description": "Hosted on GitHub Pages",
       "status": "operational",
-      "response_ms": 110,
-      "checked_at": "2026-12-25T20:58:52.322906+00:00",
+      "response_ms": 143,
+      "checked_at": "2026-12-25T20:59:38.342658+00:00",
       "detail": "",
       "history": [
+        1,
         1,
         1
       ],
       "failure_count": 0,
-      "success_count": 2
+      "success_count": 3
+    },
+    {
+      "id": "tabpad",
+      "name": "Tabpad",
+      "description": "Hosted on GitHub Pages",
+      "status": "operational",
+      "response_ms": 139,
+      "checked_at": "2026-12-25T20:59:38.482177+00:00",
+      "detail": "",
+      "history": [
+        1,
+        1,
+        1
+      ],
+      "failure_count": 0,
+      "success_count": 3
+    },
+    {
+      "id": "github",
+      "name": "GitHub",
+      "description": "GitHub hosting and platform status",
+      "status": "operational",
+      "response_ms": 244,
+      "checked_at": "2026-12-25T20:59:38.726047+00:00",
+      "detail": "",
+      "history": [
+        1
+      ],
+      "failure_count": 0,
+      "success_count": 1
+    },
+    {
+      "id": "render",
+      "name": "Render",
+      "description": "Render hosting platform status",
+      "status": "operational",
+      "response_ms": 298,
+      "checked_at": "2026-12-25T20:59:39.023928+00:00",
+      "detail": "",
+      "history": [
+        1
+      ],
+      "failure_count": 0,
+      "success_count": 1
+    },
+    {
+      "id": "yapin",
+      "name": "Yapin",
+      "description": "Yapin platform",
+      "status": "operational",
+      "response_ms": 164,
+      "checked_at": "2026-12-25T20:59:39.187980+00:00",
+      "detail": "",
+      "history": [
+        1
+      ],
+      "failure_count": 0,
+      "success_count": 1
     },
     {
       "id": "tasktrack",
@@ -35,59 +96,8 @@
       "description": "Source code hosted on GitHub · no live deployment URL configured",
       "status": "not_monitored",
       "response_ms": null,
-      "checked_at": "2026-12-25T20:58:52.212790+00:00",
-      "detail": "Not monitored because no live app URL is configured",
-      "history": [],
-      "failure_count": 0,
-      "success_count": 0
-    },
-    {
-      "id": "tabpad",
-      "name": "Tabpad",
-      "description": "Hosted on GitHub Pages",
-      "status": "operational",
-      "response_ms": 50,
-      "checked_at": "2026-12-25T20:58:52.373400+00:00",
-      "detail": "",
-      "history": [
-        1,
-        1
-      ],
-      "failure_count": 0,
-      "success_count": 2
-    },
-    {
-      "id": "github",
-      "name": "GitHub",
-      "description": "GitHub hosting and platform status",
-      "status": "unknown",
-      "response_ms": null,
-      "checked_at": null,
-      "detail": "Waiting for the next scheduled check",
-      "history": [],
-      "failure_count": 0,
-      "success_count": 0
-    },
-    {
-      "id": "render",
-      "name": "Render",
-      "description": "Render hosting platform status",
-      "status": "unknown",
-      "response_ms": null,
-      "checked_at": null,
-      "detail": "Waiting for the next scheduled check",
-      "history": [],
-      "failure_count": 0,
-      "success_count": 0
-    },
-    {
-      "id": "yapin",
-      "name": "Yapin",
-      "description": "Yapin platform",
-      "status": "unknown",
-      "response_ms": null,
-      "checked_at": null,
-      "detail": "Waiting for the next scheduled check",
+      "checked_at": "2026-12-25T20:59:37.877644+00:00",
+      "detail": "Repository is available on GitHub, but no live app URL is configured",
       "history": [],
       "failure_count": 0,
       "success_count": 0
