@@ -2,7 +2,6 @@
 """Server-side status monitor. Runs from GitHub Actions, not from visitors' browsers."""
 import json
 import os
-import re
 import time
 import urllib.error
 import urllib.request
@@ -12,7 +11,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 OUTPUT = Path(os.environ.get("STATUS_OUTPUT", ROOT / "status-live.json"))
 PREVIOUS = OUTPUT
-TIMEOUT = 15
+TIMEOUT = 45
 USER_AGENT = "AnthonyStatusMonitor/1.0 (+https://github.com/anthonydev-1/anthony)"
 
 SERVICES = [
