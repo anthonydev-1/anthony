@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-25T20:58:36.893471+00:00",
+  "updated_at": "2026-12-25T20:58:52.212790+00:00",
   "overall": "operational",
   "services": [
     {
@@ -7,28 +7,30 @@
       "name": "Tally Calculator",
       "description": "anthonydev-1.github.io/Tallycalculator",
       "status": "operational",
-      "response_ms": 169,
-      "checked_at": "2026-12-25T20:58:37.062749+00:00",
+      "response_ms": 110,
+      "checked_at": "2026-12-25T20:58:52.322906+00:00",
       "detail": "",
       "history": [
+        1,
         1
       ],
       "failure_count": 0,
-      "success_count": 1
+      "success_count": 2
     },
     {
       "id": "tabpad",
       "name": "Tabpad",
       "description": "anthonydev-1.github.io/Notepad",
       "status": "operational",
-      "response_ms": 119,
-      "checked_at": "2026-12-25T20:58:37.181919+00:00",
+      "response_ms": 50,
+      "checked_at": "2026-12-25T20:58:52.373400+00:00",
       "detail": "",
       "history": [
+        1,
         1
       ],
       "failure_count": 0,
-      "success_count": 1
+      "success_count": 2
     },
     {
       "id": "tasktrack",
@@ -36,7 +38,7 @@
       "description": "Project repository · no live deployment configured",
       "status": "not_monitored",
       "response_ms": null,
-      "checked_at": "2026-12-25T20:58:36.893471+00:00",
+      "checked_at": "2026-12-25T20:58:52.212790+00:00",
       "detail": "Not monitored because no live app URL is configured",
       "history": [],
       "failure_count": 0,
