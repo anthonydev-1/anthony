@@ -588,11 +588,15 @@ var G=function(i){return document.getElementById(i)};
 function el(tag,cls,text){var x=document.createElement(tag);if(cls)x.className=cls;if(text!==undefined)x.textContent=text;return x}
 function fmtDate(d){try{return new Date(d+'T00:00:00').toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'})}catch(e){return d}}
 var ST=[
- {id:'tally',n:'Tally Calculator',d:'anthonydev-1.github.io/Tallycalculator'},
- {id:'tasktrack',n:'TaskTrack',d:'Project repository · no live deployment configured',tracked:false},
- {id:'tabpad',n:'Tabpad',d:'anthonydev-1.github.io/Notepad'}
+ {id:'website',n:'Anthony website',d:'Hosted on Render'},
+ {id:'tally',n:'Tally Calculator',d:'Hosted on GitHub Pages'},
+ {id:'tasktrack',n:'TaskTrack',d:'Source code on GitHub · no live deployment URL',tracked:false},
+ {id:'tabpad',n:'Tabpad',d:'Hosted on GitHub Pages'},
+ {id:'github',n:'GitHub',d:'GitHub platform status'},
+ {id:'render',n:'Render',d:'Hosting platform status'},
+ {id:'yapin',n:'Yapin',d:'Yapin platform'}
 ];
-var GR=[['My apps',[0,1,2]]],SLOTS=30,stBusy=false,stUI=null,incidents=[];
+var GR=[['My apps',[0,1,2,3]],['Platforms',[4,5,6]]],SLOTS=30,stBusy=false,stUI=null,incidents=[];
 var STATUS_DATA_URL='https://raw.githubusercontent.com/anthonydev-1/anthony/status-data/status-live.json';
 function drawBars(box,arr){box.textContent='';for(var i=0;i<SLOTS;i++){var v=arr[arr.length-SLOTS+i],b=document.createElement('i');if(v!==undefined){b.className=v===1?'ok':v===2?'warn':'bad';b.title=v===1?'Operational':v===2?'Issue':'Unavailable'}box.appendChild(b)}}
 function buildStatus(){var root=G('stGroups');root.textContent='';stUI=[];
