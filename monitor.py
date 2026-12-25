@@ -15,8 +15,12 @@ TIMEOUT = 45
 USER_AGENT = "AnthonyStatusMonitor/1.0 (+https://github.com/anthonydev-1/anthony)"
 
 SERVICES = [
-    {"id": "tally", "name": "Tally Calculator", "description": "anthonydev-1.github.io/Tallycalculator", "url": "https://anthonydev-1.github.io/Tallycalculator/"},
-    {"id": "tabpad", "name": "Tabpad", "description": "anthonydev-1.github.io/Notepad", "url": "https://anthonydev-1.github.io/Notepad/"},
+    {"id": "website", "name": "Anthony website", "description": "Hosted on Render", "url": "https://anthony-yojq.onrender.com/"},
+    {"id": "tally", "name": "Tally Calculator", "description": "Hosted on GitHub Pages", "url": "https://anthonydev-1.github.io/Tallycalculator/"},
+    {"id": "tabpad", "name": "Tabpad", "description": "Hosted on GitHub Pages", "url": "https://anthonydev-1.github.io/Notepad/"},
+    {"id": "github", "name": "GitHub", "description": "GitHub hosting and platform status", "url": "https://www.githubstatus.com/api/v2/status.json", "status_api": True},
+    {"id": "render", "name": "Render", "description": "Render hosting platform status", "url": "https://status.render.com/api/v2/status.json", "status_api": True},
+    {"id": "yapin", "name": "Yapin", "description": "Yapin platform", "url": "https://www.yapin.gg/"},
 ]
 
 def request(url):
@@ -101,9 +105,9 @@ def main():
     services = [check_service(item, previous_services.get(item["id"], {})) for item in SERVICES]
     services.append({
         "id": "tasktrack", "name": "TaskTrack",
-        "description": "Project repository · no live deployment configured",
+        "description": "Source code hosted on GitHub · no live deployment URL configured",
         "status": "not_monitored", "response_ms": None, "checked_at": now,
-        "detail": "Not monitored because no live app URL is configured",
+        "detail": "Repository is available on GitHub, but no live app URL is configured",
         "history": [], "failure_count": 0, "success_count": 0,
     })
 
