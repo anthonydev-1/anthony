@@ -15,11 +15,8 @@ TIMEOUT = 45
 USER_AGENT = "AnthonyStatusMonitor/1.0 (+https://github.com/anthonydev-1/anthony)"
 
 SERVICES = [
-    {"id": "website", "name": "This website", "description": "anthony-yojq.onrender.com", "url": "https://anthony-yojq.onrender.com/"},
-    {"id": "tabpad", "name": "Tabpad app", "description": "anthonydev-1.github.io/Notepad", "url": "https://anthonydev-1.github.io/Notepad/"},
-    {"id": "github", "name": "GitHub", "description": "Code hosting and GitHub Status", "url": "https://www.githubstatus.com/api/v2/status.json", "status_api": True},
-    {"id": "yapin", "name": "Yapin’", "description": "www.yapin.gg/status", "url": "https://www.yapin.gg/status"},
-    {"id": "render", "name": "Render", "description": "Platform status and Render Status", "url": "https://status.render.com/api/v2/status.json", "status_api": True},
+    {"id": "tally", "name": "Tally Calculator", "description": "anthonydev-1.github.io/Tallycalculator", "url": "https://anthonydev-1.github.io/Tallycalculator/"},
+    {"id": "tabpad", "name": "Tabpad", "description": "anthonydev-1.github.io/Notepad", "url": "https://anthonydev-1.github.io/Notepad/"},
 ]
 
 def request(url):
@@ -118,8 +115,6 @@ def main():
             old["body"] = "The service has passed consecutive checks again."
             old["resolved_at"] = now
 
-    incidents += provider_incidents("GitHub", "https://www.githubstatus.com/api/v2/incidents.json")
-    incidents += provider_incidents("Render", "https://status.render.com/api/v2/incidents.json")
     try:
         local = json.loads((ROOT / "status.json").read_text(encoding="utf-8"))
         for i, item in enumerate(local.get("incidents", [])):
