@@ -1,16 +1,17 @@
 {
-  "updated_at": "2026-12-30T16:37:14.652759+00:00",
-  "overall": "operational",
+  "updated_at": "2026-12-30T22:29:18.594687+00:00",
+  "overall": "degraded",
   "services": [
     {
       "id": "website",
       "name": "Anthony website",
       "description": "Hosted on Render",
       "status": "operational",
-      "response_ms": 230,
-      "checked_at": "2026-12-30T16:37:14.882970+00:00",
+      "response_ms": 249,
+      "checked_at": "2026-12-30T22:29:18.844325+00:00",
       "detail": "",
       "history": [
+        1,
         1,
         1,
         1,
@@ -37,17 +38,18 @@
         1
       ],
       "failure_count": 0,
-      "success_count": 24
+      "success_count": 25
     },
     {
       "id": "tally",
       "name": "Tally Calculator",
       "description": "Hosted on GitHub Pages",
       "status": "operational",
-      "response_ms": 651,
-      "checked_at": "2026-12-30T16:37:15.533923+00:00",
+      "response_ms": 129,
+      "checked_at": "2026-12-30T22:29:18.973047+00:00",
       "detail": "",
       "history": [
+        1,
         1,
         1,
         1,
@@ -76,17 +78,18 @@
         1
       ],
       "failure_count": 0,
-      "success_count": 26
+      "success_count": 27
     },
     {
       "id": "tabpad",
       "name": "Tabpad",
       "description": "Hosted on GitHub Pages",
       "status": "operational",
-      "response_ms": 145,
-      "checked_at": "2026-12-30T16:37:15.679031+00:00",
+      "response_ms": 133,
+      "checked_at": "2026-12-30T22:29:19.106288+00:00",
       "detail": "",
       "history": [
+        1,
         1,
         1,
         1,
@@ -115,16 +118,16 @@
         1
       ],
       "failure_count": 0,
-      "success_count": 26
+      "success_count": 27
     },
     {
       "id": "github",
       "name": "GitHub",
       "description": "GitHub hosting and platform status",
-      "status": "operational",
-      "response_ms": 344,
-      "checked_at": "2026-12-30T16:37:16.023270+00:00",
-      "detail": "",
+      "status": "degraded",
+      "response_ms": 238,
+      "checked_at": "2026-12-30T22:29:19.344272+00:00",
+      "detail": "Partially Degraded Service",
       "history": [
         1,
         1,
@@ -149,20 +152,22 @@
         1,
         1,
         1,
-        1
+        1,
+        2
       ],
       "failure_count": 0,
-      "success_count": 24
+      "success_count": 0
     },
     {
       "id": "render",
       "name": "Render",
       "description": "Render hosting platform status",
       "status": "operational",
-      "response_ms": 255,
-      "checked_at": "2026-12-30T16:37:16.278740+00:00",
+      "response_ms": 330,
+      "checked_at": "2026-12-30T22:29:19.674502+00:00",
       "detail": "",
       "history": [
+        1,
         1,
         1,
         1,
@@ -189,17 +194,18 @@
         1
       ],
       "failure_count": 0,
-      "success_count": 24
+      "success_count": 25
     },
     {
       "id": "yapin",
       "name": "Yapin",
       "description": "Yapin platform",
       "status": "operational",
-      "response_ms": 262,
-      "checked_at": "2026-12-30T16:37:16.540974+00:00",
+      "response_ms": 282,
+      "checked_at": "2026-12-30T22:29:19.956560+00:00",
       "detail": "",
       "history": [
+        1,
         1,
         1,
         1,
@@ -226,7 +232,7 @@
         1
       ],
       "failure_count": 0,
-      "success_count": 24
+      "success_count": 25
     },
     {
       "id": "tasktrack",
@@ -234,7 +240,7 @@
       "description": "Source code hosted on GitHub · no live deployment URL configured",
       "status": "not_monitored",
       "response_ms": null,
-      "checked_at": "2026-12-30T16:37:14.652759+00:00",
+      "checked_at": "2026-12-30T22:29:18.594687+00:00",
       "detail": "Repository is available on GitHub, but no live app URL is configured",
       "history": [],
       "failure_count": 0,
